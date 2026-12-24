@@ -830,7 +830,7 @@ twine upload dist/*
 
 ## Citation
 
-Sinha K. babappasnake (version 2.0.0). Zenodo. https://doi.org/10.5281/zenodo.19048331
+Sinha K, Ghosh N. babappasnake (version 2.0.0). Zenodo. https://doi.org/10.5281/zenodo.19048331
 
 A manuscript that describes neutral twins and the benchmark has been prepared. Its reference will be added here when it is published.
 

@@ -11,6 +11,10 @@ requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [
+  {name = "Krishnendu Sinha"},
+  {name = "Nabanita Ghosh"}
+]
+maintainers = [
   {name = "Krishnendu Sinha", email = "krishnendu.sinha@visva-bharati.ac.in"}
 ]
 keywords = [
