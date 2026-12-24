@@ -1,0 +1,6 @@
+pathway	codon_columns	mean_homology_support	twin_mean_LRT	twin_branches_p_below_0.05
+mafft:raw	734	0.970	0.767	0.084
+muscle:raw	778	0.973	0.979	0.106
+prank:raw	751	0.966	0.589	0.068
+clustalo:raw	733	0.968	1.363	0.138
+kalign:raw	779	0.980	0.623	0.074

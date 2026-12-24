@@ -1,0 +1,16 @@
+rule,selected_genes,found_at_5pct_error,lo,hi,corrected_minus_rule_lo,corrected_minus_rule_hi,rank_minus_rule_lo,rank_minus_rule_hi
+MAFFT,80,2,0,5,7,22,-4,22
+MUSCLE,80,1,0,4,7,23,-3,22
+PRANK,80,8,0,15,0,20,-13,19
+Clustal Omega,80,0,0,3,8,24,-1,23
+Kalign,80,4,0,8,5,21,-6,20
+PRANK codon,80,11,5,20,-3,12,-18,12
+majority of aligners,80,3,0,7,5,22,-5,21
+all aligners agree,80,12,3,19,-3,14,-16,12
+"all aligners agree, doubtful codons masked",80,13,5,23,-3,9,-18,7
+weights only,80,14,6,24,-2,7,-19,6
+true alignment,80,44,31,55,-41,-15,-53,-16
+twins only,80,13,1,23,-6,14,-19,10
+"BABAPPASnake, corrected test",80,15,8,25,0,0,-20,6
+"BABAPPASnake, rank test",80,14,0,24,-6,20,0,0
+rank test without weights,80,4,0,24,-7,17,-17,15

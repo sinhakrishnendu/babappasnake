@@ -1,0 +1,9 @@
+reference_gene,species,gene_model,codons_removed,weighted_lrt,p_corrected,p_rank
+Hsal_09199,Atta_cephalotes,as annotated,0,18.806,0.002306,0.04878
+Hsal_09199,Atta_cephalotes,suspect stretch removed,41,0.000,1,1
+Hsal_10297,Atta_cephalotes,as annotated,0,11.268,0.03974,0.122
+Hsal_10297,Atta_cephalotes,suspect stretch removed,42,5.770,0.2729,0.3659
+Hsal_15105,Camponotus_floridanus,as annotated,0,7.342,0.03032,0.07317
+Hsal_15105,Camponotus_floridanus,suspect stretch removed,24,0.000,1,1
+Hsal_03732,Solenopsis_invicta,as annotated,0,2.584,0.3778,0.04878
+Hsal_03732,Solenopsis_invicta,one codon masked,0,0.000,1,1

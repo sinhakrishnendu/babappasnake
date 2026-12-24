@@ -37,6 +37,7 @@ ALIGNMENT_METHOD_OPTION_MAP: dict[str, tuple[str, ...]] = {
     "2": ("mafft",),
     "3": ("prank",),
     "4": ("babappalign", "mafft", "prank"),
+    "5": ("mafft", "prank"),
 }
 ORTHOGROUP_METHOD_CHOICES = ("orthofinder",)
 ORTHOLOGY_MODE_CHOICES = ("strict", "representative", "paralog")
@@ -45,8 +46,6 @@ TRIM_STRATEGY_CHOICES = ("raw", "clipkit", "both")
 RECOMBINATION_CHOICES = ("none", "gard", "auto")
 GARD_MODE_CHOICES = ("Normal", "Faster")
 TREE_MODE_CHOICES = ("iqtree", "user")
-FORCED_TRIM_STRATEGY = "both"
-FORCED_TRIM_STATES = ["raw", "clipkit"]
 DEFAULT_TOTAL_THREADS = max(1, os.cpu_count() or 1)
 
 
@@ -206,7 +205,7 @@ def parse_alignment_method_option(raw: object) -> list[str]:
     if option not in ALIGNMENT_METHOD_OPTION_MAP:
         raise SystemExit(
             "Invalid --alignment-methods option. Choose one of: "
-            "1 (babappalign), 2 (mafft), 3 (prank), 4 (all three)"
+            "1 (babappalign), 2 (mafft), 3 (prank), 4 (all three), 5 (mafft and prank)"
         )
     return list(ALIGNMENT_METHOD_OPTION_MAP[option])
 
@@ -263,7 +262,7 @@ def parse_yes_no_bool(raw: object, default: bool = True) -> bool:
 def derive_trim_strategy(trim_strategy: str | None, use_clipkit: str) -> str:
     if trim_strategy:
         return parse_trim_strategy(trim_strategy)
-    return "clipkit" if str(use_clipkit).strip().lower() == "yes" else "raw"
+    return "both" if str(use_clipkit).strip().lower() == "yes" else "raw"
 
 
 def trim_states_from_strategy(strategy: str) -> list[str]:
@@ -275,16 +274,6 @@ def trim_states_from_strategy(strategy: str) -> list[str]:
     return ["raw", "clipkit"]
 
 
-def force_robustness_trim_strategy(requested_strategy: str) -> tuple[str, list[str]]:
-    requested = parse_trim_strategy(requested_strategy)
-    if requested != FORCED_TRIM_STRATEGY:
-        print(
-            "[INFO] Trimming strategy is forced to 'both' for robustness "
-            "(raw + clipkit summaries will always be generated)."
-        )
-    return FORCED_TRIM_STRATEGY, list(FORCED_TRIM_STATES)
-
-
 def enumerate_pathways(methods: list[str], trim_states: list[str]) -> list[str]:
     return [f"{method}_{trim_state}" for method in methods for trim_state in trim_states]
 
@@ -294,7 +283,7 @@ def alignment_option_from_methods(methods: list[str]) -> str:
     for option, option_methods in ALIGNMENT_METHOD_OPTION_MAP.items():
         if normalized == option_methods:
             return option
-    return "4"
+    return "5"
 
 
 def compute_per_pathway_cores(total_threads: int, pathway_count: int) -> int:
@@ -313,12 +302,13 @@ def prompt_alignment_method_option(default: str) -> str:
         "2": "mafft",
         "3": "prank",
         "4": "all three",
+        "5": "mafft and prank",
     }
-    for key in ("1", "2", "3", "4"):
+    for key in ("1", "2", "3", "4", "5"):
         mark = " (default)" if key == default else ""
         print(f"  {key}. {labels[key]}{mark}")
     while True:
-        value = input("Select option (1/2/3/4) or press Enter for default: ").strip()
+        value = input("Select option (1/2/3/4/5) or press Enter for default: ").strip()
         if not value:
             return default
         if value in ALIGNMENT_METHOD_OPTION_MAP:
@@ -490,7 +480,7 @@ def maybe_prompt_interactive(args: argparse.Namespace) -> argparse.Namespace:
     args.coverage = prompt_float("Minimum query coverage for OrthoFinder mapping (--coverage)", float(args.coverage))
     args.threads = prompt_int("Total cores (--threads)", int(args.threads))
     default_trim = derive_trim_strategy(args.trim_strategy, args.use_clipkit)
-    args.trim_strategy, trim_states = force_robustness_trim_strategy(default_trim)
+    args.trim_strategy, trim_states = default_trim, trim_states_from_strategy(default_trim)
     args.use_clipkit = "yes"
     print(
         "Trimming strategy: both (raw + ClipKIT branches) [enforced for robustness summaries]."
@@ -632,9 +622,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--outdir", default="babappasnake_run", help="Output directory")
     p.add_argument(
         "--alignment-methods",
-        default="4",
-        choices=["1", "2", "3", "4"],
-        help="Alignment engine selection: 1=babappalign, 2=mafft, 3=prank, 4=all three [default: 4]",
+        default="5",
+        choices=list(ALIGNMENT_METHOD_OPTION_MAP),
+        help="Alignment engine selection: 1=babappalign, 2=mafft, 3=prank, 4=all three, 5=mafft and prank [default: 5]; babappalign needs: pip install 'babappasnake[babappalign]'",
     )
     p.add_argument("--coverage", type=float, default=0.70, help="Minimum query coverage for OrthoFinder mapping [default: 0.70]")
     p.add_argument(
@@ -690,19 +680,23 @@ def parse_args() -> argparse.Namespace:
             "If omitted, legacy --use-clipkit mapping is used."
         ),
     )
-    p.add_argument("--clipkit-mode-protein", default="kpic-smart-gap", help="ClipKIT mode for protein trimming")
-    p.add_argument("--clipkit-mode-codon", default="kpic-smart-gap", help="ClipKIT mode for codon trimming")
+    p.add_argument("--clipkit-mode-protein", default="smart-gap", help="ClipKIT mode for protein trimming")
+    p.add_argument("--clipkit-mode-codon", default="smart-gap", help="ClipKIT mode for codon trimming")
     p.add_argument("--absrel-p", type=float, default=0.05, help="Leaf-branch significance threshold for aBSREL [default: 0.05]")
     p.add_argument("--absrel-dynamic-start", type=float, default=0.05, help="Dynamic aBSREL start threshold [default: 0.05]")
     p.add_argument("--absrel-dynamic-step", type=float, default=0.01, help="Dynamic aBSREL step size [default: 0.01]")
-    p.add_argument("--absrel-dynamic-max", type=float, default=0.2, help="Dynamic aBSREL max threshold [default: 0.2]")
+    p.add_argument("--absrel-dynamic-max", type=float, default=0.05, help="Upper limit when relaxing the aBSREL threshold; the default equals the start, i.e. no relaxation [default: 0.05]")
     p.add_argument("--meme-p", type=float, default=0.05, help="MEME site threshold retained in summary [default: 0.05]")
+    p.add_argument("--twins", type=int, default=40, help="Neutral twins used to scale the branch tests, at least 20; 0 switches the calibrated analysis off [default: 40]")
+    p.add_argument("--twin-pathways", default="auto", help="Pathways for calibration, e.g. mafft:raw,muscle:raw,prank:raw; auto uses every installed aligner except BABAPPAlign [default: auto]")
+    p.add_argument("--twin-branches", choices=["tips", "all"], default="tips", help="Branches tested in the calibrated analysis [default: tips]")
+    p.add_argument("--twin-seed", type=int, default=1, help="Random seed for the neutral twins [default: 1]")
     p.add_argument("--run-asr", choices=["yes", "no"], default="yes", help="Run codeml ASR and selected-branch extraction [default: yes]")
     p.add_argument(
         "--use-clipkit",
         choices=["yes", "no"],
         default="yes",
-        help="Legacy compatibility switch mapping to --trim-strategy clipkit/raw when --trim-strategy is not provided [default: yes]",
+        help="Legacy switch mapping to --trim-strategy both/raw when --trim-strategy is not provided [default: yes]",
     )
     p.add_argument("--snake-args", default="", help="Extra raw arguments forwarded to snakemake")
     p.add_argument("--interactive", choices=["yes", "no"], default="yes", help="Prompt for pipeline settings interactively [default: yes]")
@@ -832,6 +826,10 @@ def write_config(
         "meme_branches": str(args.meme_branches).strip() or "Leaves",
         "codeml_codonfreq": int(args.codeml_codonfreq),
         "run_asr": parse_yes_no_bool(getattr(args, "run_asr", "yes"), True),
+        "twins": int(getattr(args, "twins", 99)),
+        "twin_pathways": str(getattr(args, "twin_pathways", "auto")),
+        "twin_branches": str(getattr(args, "twin_branches", "tips")),
+        "twin_seed": int(getattr(args, "twin_seed", 1)),
         "recombination": effective_recombination_mode(args.recombination),
         "gard_mode": str(args.gard_mode).strip() or "Faster",
         "gard_rate_classes": int(args.gard_rate_classes),
@@ -969,6 +967,7 @@ def build_step_plan(
     trim_states: list[str],
     recombination_mode: str,
     run_asr: bool = True,
+    twins: int = 0,
     tree_mode: str = "iqtree",
 ) -> list[StepSpec]:
     pathways = enumerate_pathways(methods, trim_states)
@@ -1114,6 +1113,16 @@ def build_step_plan(
             ),
         ]
     )
+    if twins > 0:
+        at = next(i for i, step in enumerate(steps) if step.rule == "final_summary_all_pathways")
+        steps.insert(
+            at,
+            StepSpec(
+                "twin_calibration",
+                f"Test every branch in every aligner and calibrate the calls against {twins} neutral twins.",
+                ("twins/branches.tsv", "twins/sites.tsv", "twins/pathways.tsv", "twins/provenance.json"),
+            ),
+        )
     if run_asr:
         insert_at = next(i for i, step in enumerate(steps) if step.rule == "final_summary_all_pathways")
         steps[insert_at:insert_at] = [
@@ -1417,6 +1426,10 @@ def validate_resume_request(args: argparse.Namespace, argv: list[str]) -> None:
         "--meme-branches",
         "--codeml-codonfreq",
         "--run-asr",
+        "--twins",
+        "--twin-pathways",
+        "--twin-branches",
+        "--twin-seed",
         "--recombination",
         "--gard-mode",
         "--gard-rate-classes",
@@ -1483,8 +1496,8 @@ def prepare_resume_run(args: argparse.Namespace, argv: list[str]) -> tuple[argpa
     args.coverage = float(cfg.get("coverage", getattr(args, "coverage", 0.70)))
     args.trim_strategy = str(cfg.get("trim_strategy", "both"))
     args.use_clipkit = "yes" if bool(cfg.get("use_clipkit", True)) else "no"
-    args.clipkit_mode_protein = str(cfg.get("clipkit_mode_protein", "kpic-smart-gap"))
-    args.clipkit_mode_codon = str(cfg.get("clipkit_mode_codon", "kpic-smart-gap"))
+    args.clipkit_mode_protein = str(cfg.get("clipkit_mode_protein", "smart-gap"))
+    args.clipkit_mode_codon = str(cfg.get("clipkit_mode_codon", "smart-gap"))
     args.iqtree_bootstrap = int(cfg.get("iqtree_bootstrap", 1000))
     args.iqtree_bnni = "yes" if bool(cfg.get("iqtree_bnni", False)) else "no"
     args.iqtree_model = str(cfg.get("iqtree_model", "MFP"))
@@ -1492,13 +1505,17 @@ def prepare_resume_run(args: argparse.Namespace, argv: list[str]) -> tuple[argpa
     args.meme_branches = str(cfg.get("meme_branches", "Leaves"))
     args.codeml_codonfreq = int(cfg.get("codeml_codonfreq", 7))
     args.run_asr = "yes" if bool(cfg.get("run_asr", True)) else "no"
+    args.twins = int(cfg.get("twins", 99))
+    args.twin_pathways = str(cfg.get("twin_pathways", "auto"))
+    args.twin_branches = str(cfg.get("twin_branches", "tips"))
+    args.twin_seed = int(cfg.get("twin_seed", 1))
     args.recombination = str(cfg.get("recombination", "none"))
     args.gard_mode = str(cfg.get("gard_mode", "Faster"))
     args.gard_rate_classes = int(cfg.get("gard_rate_classes", 3))
     args.absrel_p = float(cfg.get("absrel_p", 0.05))
     args.absrel_dynamic_start = float(cfg.get("absrel_dynamic_start", 0.05))
     args.absrel_dynamic_step = float(cfg.get("absrel_dynamic_step", 0.01))
-    args.absrel_dynamic_max = float(cfg.get("absrel_dynamic_max", 0.2))
+    args.absrel_dynamic_max = float(cfg.get("absrel_dynamic_max", 0.05))
     args.meme_p = float(cfg.get("meme_p", 0.05))
 
     if _argv_has(argv, "--threads"):
@@ -1692,6 +1709,7 @@ def run_guided_pipeline(
         trim_states,
         args.recombination,
         run_asr=parse_yes_no_bool(getattr(args, "run_asr", "yes"), True),
+        twins=int(getattr(args, "twins", 0)),
         tree_mode=tree_mode_from_args(args),
     )
     total_steps = 1 + len(steps)
@@ -1770,19 +1788,14 @@ def main() -> None:
     tree_mode = parse_tree_mode(args.tree_mode)
     methods = parse_alignment_method_option(args.alignment_methods)
     requested_trim_strategy = derive_trim_strategy(args.trim_strategy, args.use_clipkit)
-    effective_trim_strategy, trim_states = force_robustness_trim_strategy(requested_trim_strategy)
+    effective_trim_strategy, trim_states = requested_trim_strategy, trim_states_from_strategy(requested_trim_strategy)
     args.trim_strategy = effective_trim_strategy
-    args.use_clipkit = "yes"
+    args.use_clipkit = "yes" if "clipkit" in trim_states else "no"
 
     method_count = max(1, len(methods))
     pathway_count = max(1, len(methods) * len(trim_states))
     if int(args.threads) < pathway_count:
-        required_cores = pathway_count
-        print(
-            f"[INFO] Increasing --threads from {args.threads} to {required_cores} "
-            "so each selected pathway can run in parallel."
-        )
-        args.threads = required_cores
+        print(f"[INFO] {pathway_count} pathways share {args.threads} thread(s), so they do not all run at the same time.")
     per_method_cores = compute_per_method_cores(int(args.threads), method_count)
     per_pathway_cores = compute_per_pathway_cores(int(args.threads), pathway_count)
     print(

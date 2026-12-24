@@ -47,6 +47,28 @@ def validate_full_length_cds(seq: str, rec_id: str) -> None:
         )
 
 
+def open_in_frame(seq: str) -> bool:
+    """True for a sequence that is coding in frame 1 as given: whole codons and no stop codon except at the end."""
+    codons = [seq[i:i + 3] for i in range(0, len(seq), 3)]
+    return bool(seq) and len(seq) % 3 == 0 and not STOP_CODONS.intersection(codons[:-1])
+
+
+def candidate_coding_sequences(seq: str, rec_id: str) -> list[str]:
+    """The sequence as given, if it is open in frame 1, and its longest ATG-stop frame.
+
+    Partial genes often lack the start or stop codon; other records carry untranslated sequence.  The protein decides.
+    """
+    out = [seq] if open_in_frame(seq) else []
+    try:
+        orf = extract_best_orf_window(seq, rec_id)[0]
+    except RuntimeError:
+        if not out:
+            raise
+    else:
+        out += [orf] if orf not in out else []
+    return out
+
+
 def extract_best_orf_window(seq: str, rec_id: str) -> tuple[str, int, int]:
     starts = [i for i in range(0, len(seq) - 2) if seq[i:i + 3] == START_CODON]
     if not starts:
@@ -107,35 +129,26 @@ def main() -> None:
     translated = []
     excluded = 0
     lowercase_trimmed = 0
-    orf_window_clipped = 0
     for rec in cds_records:
         clipped_seq, had_lowercase = clip_lowercase_introns(str(rec.seq))
         if had_lowercase:
             lowercase_trimmed += 1
         try:
-            coding_seq, start_idx, stop_idx = extract_best_orf_window(clipped_seq, rec.id)
+            candidates = candidate_coding_sequences(clipped_seq, rec.id)
         except RuntimeError as exc:
             excluded += 1
             print(f"[WARN] Excluding CDS {rec.id}: {exc}", file=sys.stderr)
             continue
-        if start_idx != 0 or stop_idx != len(clipped_seq):
-            orf_window_clipped += 1
-        pep = clean_protein(str(Seq(coding_seq).translate(to_stop=False)))
-        translated.append((rec, coding_seq, pep))
+        translated.append((rec, clipped_seq, [(c, clean_protein(str(Seq(c).translate(to_stop=False)))) for c in candidates]))
 
     if lowercase_trimmed:
         print(
             f"[INFO] Lowercase intron clipping applied to {lowercase_trimmed} CDS records.",
             file=sys.stderr,
         )
-    if orf_window_clipped:
-        print(
-            f"[INFO] ORF window clipping applied to {orf_window_clipped} CDS records (kept uppercase ATG...STOP region).",
-            file=sys.stderr,
-        )
     if excluded:
         print(
-            f"[INFO] Excluded {excluded} CDS records that failed start/stop or frame checks.",
+            f"[INFO] Excluded {excluded} CDS records without an open reading frame.",
             file=sys.stderr,
         )
     if not translated:
@@ -150,13 +163,14 @@ def main() -> None:
         pseq = clean_protein(str(prec.seq))
         best_idx = None
         best_score = -1.0
-        for idx, (_, _, cpep) in enumerate(translated):
+        cleaned_seq = ""
+        for idx, (_, _, candidates) in enumerate(translated):
             if idx in used:
                 continue
-            score = similarity(pseq, cpep)
-            if score > best_score:
-                best_score = score
-                best_idx = idx
+            for cseq, cpep in candidates:
+                score = similarity(pseq, cpep)
+                if score > best_score:
+                    best_score, best_idx, cleaned_seq = score, idx, cseq
         if best_idx is None or best_score < a.min_sim:
             skipped_proteins.append(prec.id)
             print(
@@ -165,7 +179,9 @@ def main() -> None:
             )
             continue
         used.add(best_idx)
-        crec, cleaned_seq, _ = translated[best_idx]
+        crec, given, _ = translated[best_idx]
+        if cleaned_seq != given:
+            print(f"[INFO] CDS {crec.id}: {len(cleaned_seq)} of {len(given)} nucleotides kept, the reading frame that matches the protein", file=sys.stderr)
         cds_seq = trim_terminal_stop_codon(cleaned_seq)
         validate_cds_for_hyphy(cds_seq, prec.id)
         new = SeqRecord(Seq(cds_seq), id=prec.id, description="")

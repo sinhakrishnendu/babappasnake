@@ -1,0 +1,321 @@
+set,seed,rule,min_p_unselected,p_selected
+null,100000,"aBSREL, MAFFT",1,
+null,100000,"aBSREL, PRANK codon",1,
+null,100001,"aBSREL, MAFFT",0.1201,
+null,100001,"aBSREL, PRANK codon",1,
+null,100002,"aBSREL, MAFFT",1,
+null,100002,"aBSREL, PRANK codon",1,
+null,100003,"aBSREL, MAFFT",0.2181,
+null,100003,"aBSREL, PRANK codon",0.2399,
+null,100004,"aBSREL, MAFFT",1,
+null,100004,"aBSREL, PRANK codon",1,
+null,100005,"aBSREL, MAFFT",1,
+null,100005,"aBSREL, PRANK codon",1,
+null,100006,"aBSREL, MAFFT",0.0001743,
+null,100006,"aBSREL, PRANK codon",0.7708,
+null,100007,"aBSREL, MAFFT",0.0001372,
+null,100007,"aBSREL, PRANK codon",1,
+null,100008,"aBSREL, MAFFT",1,
+null,100008,"aBSREL, PRANK codon",1,
+null,100009,"aBSREL, MAFFT",1,
+null,100009,"aBSREL, PRANK codon",1,
+null,100010,"aBSREL, MAFFT",0.02135,
+null,100010,"aBSREL, PRANK codon",1,
+null,100011,"aBSREL, MAFFT",1,
+null,100011,"aBSREL, PRANK codon",1,
+null,100012,"aBSREL, MAFFT",1,
+null,100012,"aBSREL, PRANK codon",1,
+null,100013,"aBSREL, MAFFT",1.867e-08,
+null,100013,"aBSREL, PRANK codon",1,
+null,100014,"aBSREL, MAFFT",1,
+null,100014,"aBSREL, PRANK codon",1,
+null,100015,"aBSREL, MAFFT",0.3991,
+null,100015,"aBSREL, PRANK codon",1,
+null,100016,"aBSREL, MAFFT",0.923,
+null,100016,"aBSREL, PRANK codon",1,
+null,100017,"aBSREL, MAFFT",0.9667,
+null,100017,"aBSREL, PRANK codon",0.2443,
+null,100018,"aBSREL, MAFFT",1,
+null,100018,"aBSREL, PRANK codon",1,
+null,100019,"aBSREL, MAFFT",1,
+null,100019,"aBSREL, PRANK codon",1,
+null,100020,"aBSREL, MAFFT",1,
+null,100020,"aBSREL, PRANK codon",1,
+null,100021,"aBSREL, MAFFT",0.07821,
+null,100021,"aBSREL, PRANK codon",0.8232,
+null,100022,"aBSREL, MAFFT",1,
+null,100022,"aBSREL, PRANK codon",1,
+null,100023,"aBSREL, MAFFT",1,
+null,100023,"aBSREL, PRANK codon",0.09483,
+null,100024,"aBSREL, MAFFT",1,
+null,100024,"aBSREL, PRANK codon",1,
+null,100025,"aBSREL, MAFFT",1,
+null,100025,"aBSREL, PRANK codon",1,
+null,100026,"aBSREL, MAFFT",1,
+null,100026,"aBSREL, PRANK codon",1,
+null,100027,"aBSREL, MAFFT",1,
+null,100027,"aBSREL, PRANK codon",0.01294,
+null,100028,"aBSREL, MAFFT",1,
+null,100028,"aBSREL, PRANK codon",1,
+null,100029,"aBSREL, MAFFT",0.0001298,
+null,100029,"aBSREL, PRANK codon",1,
+null,100030,"aBSREL, MAFFT",0.05172,
+null,100030,"aBSREL, PRANK codon",0.5388,
+null,100031,"aBSREL, MAFFT",0.01896,
+null,100031,"aBSREL, PRANK codon",1,
+null,100032,"aBSREL, MAFFT",0.2561,
+null,100032,"aBSREL, PRANK codon",0.5344,
+null,100033,"aBSREL, MAFFT",1,
+null,100033,"aBSREL, PRANK codon",1,
+null,100034,"aBSREL, MAFFT",1,
+null,100034,"aBSREL, PRANK codon",1,
+null,100035,"aBSREL, MAFFT",0.004843,
+null,100035,"aBSREL, PRANK codon",0.7357,
+null,100036,"aBSREL, MAFFT",1,
+null,100036,"aBSREL, PRANK codon",1,
+null,100037,"aBSREL, MAFFT",1,
+null,100037,"aBSREL, PRANK codon",1,
+null,100038,"aBSREL, MAFFT",0.3085,
+null,100038,"aBSREL, PRANK codon",0.6443,
+null,100039,"aBSREL, MAFFT",0.03158,
+null,100039,"aBSREL, PRANK codon",1,
+null,100040,"aBSREL, MAFFT",0.6885,
+null,100040,"aBSREL, PRANK codon",0.687,
+null,100041,"aBSREL, MAFFT",1.335e-06,
+null,100041,"aBSREL, PRANK codon",1,
+null,100042,"aBSREL, MAFFT",0.202,
+null,100042,"aBSREL, PRANK codon",0.2339,
+null,100043,"aBSREL, MAFFT",1,
+null,100043,"aBSREL, PRANK codon",1,
+null,100044,"aBSREL, MAFFT",1,
+null,100044,"aBSREL, PRANK codon",1,
+null,100045,"aBSREL, MAFFT",1,
+null,100045,"aBSREL, PRANK codon",1,
+null,100046,"aBSREL, MAFFT",0.2665,
+null,100046,"aBSREL, PRANK codon",0.8935,
+null,100047,"aBSREL, MAFFT",1,
+null,100047,"aBSREL, PRANK codon",1,
+null,100048,"aBSREL, MAFFT",0.6082,
+null,100048,"aBSREL, PRANK codon",0.6082,
+null,100049,"aBSREL, MAFFT",0.001529,
+null,100049,"aBSREL, PRANK codon",1,
+null,100050,"aBSREL, MAFFT",1,
+null,100050,"aBSREL, PRANK codon",1,
+null,100051,"aBSREL, MAFFT",1,
+null,100051,"aBSREL, PRANK codon",1,
+null,100052,"aBSREL, MAFFT",0.5845,
+null,100052,"aBSREL, PRANK codon",1,
+null,100053,"aBSREL, MAFFT",1,
+null,100053,"aBSREL, PRANK codon",1,
+null,100054,"aBSREL, MAFFT",0.1112,
+null,100054,"aBSREL, PRANK codon",0.1112,
+null,100055,"aBSREL, MAFFT",0.4944,
+null,100055,"aBSREL, PRANK codon",0.911,
+null,100056,"aBSREL, MAFFT",1,
+null,100056,"aBSREL, PRANK codon",1,
+null,100057,"aBSREL, MAFFT",1,
+null,100057,"aBSREL, PRANK codon",1,
+null,100058,"aBSREL, MAFFT",1,
+null,100058,"aBSREL, PRANK codon",1,
+null,100059,"aBSREL, MAFFT",0.4449,
+null,100059,"aBSREL, PRANK codon",1,
+null,100060,"aBSREL, MAFFT",0.006503,
+null,100060,"aBSREL, PRANK codon",0.7007,
+null,100061,"aBSREL, MAFFT",1,
+null,100061,"aBSREL, PRANK codon",1,
+null,100062,"aBSREL, MAFFT",1,
+null,100062,"aBSREL, PRANK codon",1,
+null,100063,"aBSREL, MAFFT",1,
+null,100063,"aBSREL, PRANK codon",1,
+null,100064,"aBSREL, MAFFT",1,
+null,100064,"aBSREL, PRANK codon",2.643e-09,
+null,100065,"aBSREL, MAFFT",1,
+null,100065,"aBSREL, PRANK codon",1,
+null,100066,"aBSREL, MAFFT",1,
+null,100066,"aBSREL, PRANK codon",1,
+null,100067,"aBSREL, MAFFT",1,
+null,100067,"aBSREL, PRANK codon",1,
+null,100068,"aBSREL, MAFFT",0.2653,
+null,100068,"aBSREL, PRANK codon",1,
+null,100069,"aBSREL, MAFFT",1,
+null,100069,"aBSREL, PRANK codon",1,
+null,100070,"aBSREL, MAFFT",1,
+null,100070,"aBSREL, PRANK codon",1,
+null,100071,"aBSREL, MAFFT",1,
+null,100071,"aBSREL, PRANK codon",1,
+null,100072,"aBSREL, MAFFT",1,
+null,100072,"aBSREL, PRANK codon",0.06453,
+null,100073,"aBSREL, MAFFT",0.9103,
+null,100073,"aBSREL, PRANK codon",0.92,
+null,100074,"aBSREL, MAFFT",0.1356,
+null,100074,"aBSREL, PRANK codon",0.1356,
+null,100075,"aBSREL, MAFFT",1,
+null,100075,"aBSREL, PRANK codon",1,
+null,100076,"aBSREL, MAFFT",1,
+null,100076,"aBSREL, PRANK codon",1,
+null,100077,"aBSREL, MAFFT",1,
+null,100077,"aBSREL, PRANK codon",1,
+null,100078,"aBSREL, MAFFT",0.0002017,
+null,100078,"aBSREL, PRANK codon",0.4778,
+null,100079,"aBSREL, MAFFT",1,
+null,100079,"aBSREL, PRANK codon",1,
+selected,200000,"aBSREL, MAFFT",1,1
+selected,200000,"aBSREL, PRANK codon",1,1
+selected,200001,"aBSREL, MAFFT",0.6282,0.0001673
+selected,200001,"aBSREL, PRANK codon",1,0.001771
+selected,200002,"aBSREL, MAFFT",1,1
+selected,200002,"aBSREL, PRANK codon",1,1
+selected,200003,"aBSREL, MAFFT",1,0.04312
+selected,200003,"aBSREL, PRANK codon",1,0.1156
+selected,200004,"aBSREL, MAFFT",0.902,0.1638
+selected,200004,"aBSREL, PRANK codon",0.8706,0.1602
+selected,200005,"aBSREL, MAFFT",1,1
+selected,200005,"aBSREL, PRANK codon",1,1
+selected,200006,"aBSREL, MAFFT",1,0.2566
+selected,200006,"aBSREL, PRANK codon",1,0.1822
+selected,200007,"aBSREL, MAFFT",0.007088,1
+selected,200007,"aBSREL, PRANK codon",0.005607,1
+selected,200008,"aBSREL, MAFFT",0.1496,1
+selected,200008,"aBSREL, PRANK codon",0.954,1
+selected,200009,"aBSREL, MAFFT",1,0.385
+selected,200009,"aBSREL, PRANK codon",1,0.385
+selected,200010,"aBSREL, MAFFT",1,1
+selected,200010,"aBSREL, PRANK codon",1,1
+selected,200011,"aBSREL, MAFFT",1,0.001843
+selected,200011,"aBSREL, PRANK codon",1,0.001572
+selected,200012,"aBSREL, MAFFT",1,1
+selected,200012,"aBSREL, PRANK codon",1,1
+selected,200013,"aBSREL, MAFFT",1,0.0004837
+selected,200013,"aBSREL, PRANK codon",1,0.001127
+selected,200014,"aBSREL, MAFFT",0.4139,1
+selected,200014,"aBSREL, PRANK codon",0.3515,1
+selected,200015,"aBSREL, MAFFT",0.2577,0.113
+selected,200015,"aBSREL, PRANK codon",0.4298,0.1014
+selected,200016,"aBSREL, MAFFT",1,1
+selected,200016,"aBSREL, PRANK codon",1,1
+selected,200017,"aBSREL, MAFFT",1,0.6877
+selected,200017,"aBSREL, PRANK codon",1,0.4041
+selected,200018,"aBSREL, MAFFT",0.3763,0.003541
+selected,200018,"aBSREL, PRANK codon",0.3763,0.003541
+selected,200019,"aBSREL, MAFFT",1,0.4618
+selected,200019,"aBSREL, PRANK codon",1,0.4618
+selected,200020,"aBSREL, MAFFT",0.8766,0.0184
+selected,200020,"aBSREL, PRANK codon",0.8766,0.0184
+selected,200021,"aBSREL, MAFFT",0.3751,0.548
+selected,200021,"aBSREL, PRANK codon",1,0.5459
+selected,200022,"aBSREL, MAFFT",0.03546,1
+selected,200022,"aBSREL, PRANK codon",0.03593,1
+selected,200023,"aBSREL, MAFFT",1,0.003649
+selected,200023,"aBSREL, PRANK codon",1,0.003649
+selected,200024,"aBSREL, MAFFT",1,0.1361
+selected,200024,"aBSREL, PRANK codon",1,0.1361
+selected,200025,"aBSREL, MAFFT",0.09395,0.02382
+selected,200025,"aBSREL, PRANK codon",1,0.02435
+selected,200026,"aBSREL, MAFFT",1,0.4589
+selected,200026,"aBSREL, PRANK codon",1,0.4589
+selected,200027,"aBSREL, MAFFT",1,0.0712
+selected,200027,"aBSREL, PRANK codon",1,0.2644
+selected,200028,"aBSREL, MAFFT",1,0.007612
+selected,200028,"aBSREL, PRANK codon",1,0.008097
+selected,200029,"aBSREL, MAFFT",0.4328,0.7364
+selected,200029,"aBSREL, PRANK codon",0.8782,0.7044
+selected,200030,"aBSREL, MAFFT",1,0.007978
+selected,200030,"aBSREL, PRANK codon",1,0.009101
+selected,200031,"aBSREL, MAFFT",0.4749,1
+selected,200031,"aBSREL, PRANK codon",0.4749,1
+selected,200032,"aBSREL, MAFFT",0.7081,1
+selected,200032,"aBSREL, PRANK codon",1,1
+selected,200033,"aBSREL, MAFFT",0.1906,1
+selected,200033,"aBSREL, PRANK codon",0.4501,0.3163
+selected,200034,"aBSREL, MAFFT",1,0.02894
+selected,200034,"aBSREL, PRANK codon",1,0.02894
+selected,200035,"aBSREL, MAFFT",0.2938,1
+selected,200035,"aBSREL, PRANK codon",0.361,1
+selected,200036,"aBSREL, MAFFT",0.009812,1
+selected,200036,"aBSREL, PRANK codon",0.485,1
+selected,200037,"aBSREL, MAFFT",1,1
+selected,200037,"aBSREL, PRANK codon",1,1
+selected,200038,"aBSREL, MAFFT",0.08581,1
+selected,200038,"aBSREL, PRANK codon",0.06877,1
+selected,200039,"aBSREL, MAFFT",1,1
+selected,200039,"aBSREL, PRANK codon",1,1
+selected,200040,"aBSREL, MAFFT",0.1125,0.4271
+selected,200040,"aBSREL, PRANK codon",0.3189,0.4633
+selected,200041,"aBSREL, MAFFT",0.8032,1
+selected,200041,"aBSREL, PRANK codon",0.8032,1
+selected,200042,"aBSREL, MAFFT",1,0.5269
+selected,200042,"aBSREL, PRANK codon",1,0.5365
+selected,200043,"aBSREL, MAFFT",0.3861,0.0002333
+selected,200043,"aBSREL, PRANK codon",0.3929,0.0002977
+selected,200044,"aBSREL, MAFFT",1,0.1014
+selected,200044,"aBSREL, PRANK codon",1,0.1014
+selected,200045,"aBSREL, MAFFT",1,0.009846
+selected,200045,"aBSREL, PRANK codon",1,0.009724
+selected,200046,"aBSREL, MAFFT",0.02554,0.4379
+selected,200046,"aBSREL, PRANK codon",1,0.4476
+selected,200047,"aBSREL, MAFFT",1,0.2235
+selected,200047,"aBSREL, PRANK codon",1,0.1903
+selected,200048,"aBSREL, MAFFT",1,1
+selected,200048,"aBSREL, PRANK codon",1,1
+selected,200049,"aBSREL, MAFFT",1,1
+selected,200049,"aBSREL, PRANK codon",1,1
+selected,200050,"aBSREL, MAFFT",0.002949,0.04939
+selected,200050,"aBSREL, PRANK codon",1,0.05216
+selected,200051,"aBSREL, MAFFT",1,0.4798
+selected,200051,"aBSREL, PRANK codon",1,1
+selected,200052,"aBSREL, MAFFT",0.6435,0.1484
+selected,200052,"aBSREL, PRANK codon",0.6471,0.05788
+selected,200053,"aBSREL, MAFFT",1,1
+selected,200053,"aBSREL, PRANK codon",1,1
+selected,200054,"aBSREL, MAFFT",0.02696,0.0006459
+selected,200054,"aBSREL, PRANK codon",0.9965,0.003515
+selected,200055,"aBSREL, MAFFT",1,1
+selected,200055,"aBSREL, PRANK codon",1,1
+selected,200056,"aBSREL, MAFFT",1,0.1197
+selected,200056,"aBSREL, PRANK codon",1,0.1197
+selected,200057,"aBSREL, MAFFT",1,1
+selected,200057,"aBSREL, PRANK codon",1,1
+selected,200058,"aBSREL, MAFFT",0.7536,1
+selected,200058,"aBSREL, PRANK codon",0.06497,1
+selected,200059,"aBSREL, MAFFT",0.2333,0.04581
+selected,200059,"aBSREL, PRANK codon",0.317,0.04359
+selected,200060,"aBSREL, MAFFT",0.9376,1
+selected,200060,"aBSREL, PRANK codon",1,1
+selected,200061,"aBSREL, MAFFT",1,1
+selected,200061,"aBSREL, PRANK codon",1,1
+selected,200062,"aBSREL, MAFFT",0.1438,1
+selected,200062,"aBSREL, PRANK codon",0.1431,1
+selected,200063,"aBSREL, MAFFT",1,0.01637
+selected,200063,"aBSREL, PRANK codon",1,0.006545
+selected,200064,"aBSREL, MAFFT",1,0.01921
+selected,200064,"aBSREL, PRANK codon",1,0.5322
+selected,200065,"aBSREL, MAFFT",0.0229,0.0234
+selected,200065,"aBSREL, PRANK codon",0.9027,0.08542
+selected,200066,"aBSREL, MAFFT",0.04355,1
+selected,200066,"aBSREL, PRANK codon",0.2887,1
+selected,200067,"aBSREL, MAFFT",1,1
+selected,200067,"aBSREL, PRANK codon",1,1
+selected,200068,"aBSREL, MAFFT",0.152,0.1466
+selected,200068,"aBSREL, PRANK codon",1,0.1481
+selected,200069,"aBSREL, MAFFT",0.9645,1
+selected,200069,"aBSREL, PRANK codon",0.9867,0.9287
+selected,200070,"aBSREL, MAFFT",1,0.547
+selected,200070,"aBSREL, PRANK codon",1,0.3139
+selected,200071,"aBSREL, MAFFT",6.944e-05,3.314e-09
+selected,200071,"aBSREL, PRANK codon",0.6571,1.219e-09
+selected,200072,"aBSREL, MAFFT",1,0.04722
+selected,200072,"aBSREL, PRANK codon",1,0.04722
+selected,200073,"aBSREL, MAFFT",1,1
+selected,200073,"aBSREL, PRANK codon",1,1
+selected,200074,"aBSREL, MAFFT",0.2177,0.1397
+selected,200074,"aBSREL, PRANK codon",0.2177,0.1397
+selected,200075,"aBSREL, MAFFT",0.0002614,1
+selected,200075,"aBSREL, PRANK codon",0.02855,1
+selected,200076,"aBSREL, MAFFT",0.157,0.01401
+selected,200076,"aBSREL, PRANK codon",0.1568,0.09358
+selected,200077,"aBSREL, MAFFT",0.7277,1
+selected,200077,"aBSREL, PRANK codon",0.7277,1
+selected,200078,"aBSREL, MAFFT",1,1
+selected,200078,"aBSREL, PRANK codon",1,1
+selected,200079,"aBSREL, MAFFT",0.0819,1
+selected,200079,"aBSREL, PRANK codon",0.5238,1

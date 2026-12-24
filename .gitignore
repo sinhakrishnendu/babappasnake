@@ -143,3 +143,7 @@ Thumbs.db
 .idea/
 *.code-workspace
 .ipynb_checkpoints/
+
+# The published benchmark output is part of the repository
+!benchmark/results/
+!benchmark/results/**

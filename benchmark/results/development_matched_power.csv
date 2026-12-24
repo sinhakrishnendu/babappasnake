@@ -1,0 +1,15 @@
+rule,selected_genes,found_at_5pct_error,lo,hi,corrected_minus_rule_lo,corrected_minus_rule_hi,rank_minus_rule_lo,rank_minus_rule_hi
+MAFFT,150,23,12,33,51,92,27,86
+MUSCLE,150,11,5,18,64,102,39,97
+PRANK,150,48,30,64,26,69,0,63
+Clustal Omega,150,4,1,8,71,108,46,104
+Kalign,150,22,13,32,52,92,27,86
+PRANK codon,150,80,54,93,-3,44,-31,35
+majority of aligners,150,22,12,33,52,92,28,86
+all aligners agree,150,59,45,81,14,54,-12,46
+weights only,150,96,67,112,-11,20,-42,10
+true alignment,150,127,116,135,-51,-15,-77,-19
+twins only,150,75,60,93,1,36,-24,29
+"BABAPPASnake, corrected test",150,101,75,112,0,0,-43,4
+"BABAPPASnake, rank test",150,81,50,108,-4,43,0,0
+rank test without weights,150,51,40,79,16,61,-1,52

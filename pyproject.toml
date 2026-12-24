@@ -4,14 +4,29 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "babappasnake"
-version = "1.4.2"
-description = "A simple Snakemake pipeline for episodic selection analysis"
+version = "2.0.0"
+description = "Episodic selection analysis calibrated for alignment error with neutral twins"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [
-  {name = "Krishnendu Sinha"}
+  {name = "Krishnendu Sinha", email = "krishnendu.sinha@visva-bharati.ac.in"}
+]
+keywords = [
+  "positive selection", "branch-site test", "alignment uncertainty", "synthetic null data", "codon models",
+  "molecular evolution", "phylogenomics", "snakemake"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Science/Research",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Bio-Informatics"
 ]
 dependencies = [
   "biopython>=1.83",
@@ -21,12 +36,23 @@ dependencies = [
   "statsmodels>=0.14",
   "pyyaml>=6.0",
   "snakemake>=8.0",
-  "clipkit>=2.7.0",
-  "babappalign"
+  "clipkit>=2.7.0"
 ]
+
+[project.optional-dependencies]
+babappalign = ["babappalign"]
+benchmark = ["matplotlib", "pillow"]
+
+[project.urls]
+Homepage = "https://github.com/sinhakrishnendu/babappasnake"
+Issues = "https://github.com/sinhakrishnendu/babappasnake/issues"
+Changelog = "https://github.com/sinhakrishnendu/babappasnake/blob/main/CHANGELOG.md"
+Archive = "https://doi.org/10.5281/zenodo.19048331"
 
 [project.scripts]
 babappasnake = "babappasnake.cli:main"
+babappasnake-twins = "babappasnake.twins.cli:main"
+babappasnake-twins-pool = "babappasnake.twins.pool:main"
 
 [tool.setuptools]
 include-package-data = false

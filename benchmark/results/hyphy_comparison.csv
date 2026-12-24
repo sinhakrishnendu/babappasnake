@@ -1,0 +1,41 @@
+rule,set,genes,genes_with_any_call,genes_with_false_call,selected_branch_found
+"aBSREL, MAFFT",null_high,15,10,10,
+"aBSREL, PRANK",null_high,15,6,6,
+MAFFT,null_high,15,12,12,
+PRANK,null_high,15,11,11,
+PRANK codon,null_high,15,7,7,
+all aligners agree,null_high,15,8,8,
+"BABAPPASnake, corrected test",null_high,15,1,1,
+"BABAPPASnake, rank test",null_high,15,0,0,
+true alignment,null_high,15,0,0,
+"BUSTED-E, MAFFT",null_high,15,1,,
+"aBSREL, MAFFT",null_mid,15,3,3,
+"aBSREL, PRANK",null_mid,15,2,2,
+MAFFT,null_mid,15,9,9,
+PRANK,null_mid,15,4,4,
+PRANK codon,null_mid,15,4,4,
+all aligners agree,null_mid,15,1,1,
+"BABAPPASnake, corrected test",null_mid,15,0,0,
+"BABAPPASnake, rank test",null_mid,15,0,0,
+true alignment,null_mid,15,0,0,
+"BUSTED-E, MAFFT",null_mid,15,1,,
+"aBSREL, MAFFT",sel_high,15,12,8,11
+"aBSREL, PRANK",sel_high,15,8,4,7
+MAFFT,sel_high,15,13,12,13
+PRANK,sel_high,15,13,8,11
+PRANK codon,sel_high,15,13,7,13
+all aligners agree,sel_high,15,12,7,11
+"BABAPPASnake, corrected test",sel_high,15,10,3,9
+"BABAPPASnake, rank test",sel_high,15,8,2,6
+true alignment,sel_high,15,11,2,11
+"BUSTED-E, MAFFT",sel_high,15,2,,
+"aBSREL, MAFFT",sel_mid,15,10,6,9
+"aBSREL, PRANK",sel_mid,15,8,2,8
+MAFFT,sel_mid,15,14,9,12
+PRANK,sel_mid,15,13,5,12
+PRANK codon,sel_mid,15,13,3,12
+all aligners agree,sel_mid,15,11,2,11
+"BABAPPASnake, corrected test",sel_mid,15,10,2,10
+"BABAPPASnake, rank test",sel_mid,15,8,1,8
+true alignment,sel_mid,15,11,1,11
+"BUSTED-E, MAFFT",sel_mid,15,1,,

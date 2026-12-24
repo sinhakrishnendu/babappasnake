@@ -10,6 +10,8 @@ from pathlib import Path
 
 from Bio import SeqIO
 
+from babappasnake.meme import meme_sites, residue_names
+
 
 def parse_pathways(raw: str) -> list[tuple[str, str]]:
     pathways: list[tuple[str, str]] = []
@@ -99,52 +101,18 @@ def read_asr_completion_state(path: Path) -> str:
     return "completed"
 
 
-def extract_meme_hits(payload: object, threshold: float) -> tuple[int, set[str]]:
-    count = 0
-    sites: set[str] = set()
-
-    def walk(node: object, inherited_site: str | None = None) -> None:
-        nonlocal count
-        if isinstance(node, dict):
-            site = inherited_site
-            for key in (
-                "site",
-                "Site",
-                "codon",
-                "Codon",
-                "position",
-                "Position",
-                "site_index",
-                "Site Index",
-            ):
-                if key in node:
-                    site = str(node.get(key)).strip()
-                    break
-
-            pval = None
-            for key in ("p-value", "P-value", "p", "pvalue"):
-                if key in node:
-                    try:
-                        pval = float(node.get(key))
-                    except Exception:
-                        pval = None
-                    break
-
-            if pval is not None and pval <= threshold:
-                count += 1
-                if site:
-                    sites.add(site)
-
-            for value in node.values():
-                walk(value, site)
-
-        elif isinstance(node, list):
-            for idx, value in enumerate(node, start=1):
-                next_site = inherited_site if inherited_site is not None else str(idx)
-                walk(value, next_site)
-
-    walk(payload)
-    return count, sites
+def extract_meme_hits(outdir: Path, method: str, trim_state: str, threshold: float) -> tuple[int, set[str]]:
+    """MEME sites of one pathway, named by residue so pathways are comparable."""
+    sites = meme_sites(outdir / "hyphy" / method / trim_state / "meme.json", threshold)
+    if not sites:
+        return 0, set()
+    raw_path = outdir / "alignments" / method / "mapped_orthogroup_cds.codon.aln.fasta"
+    used_path = outdir / "alignments" / method / trim_state / "mapped_orthogroup_cds.analysis.fasta"
+    if not raw_path.exists():
+        raw_path = used_path
+    raw, used = ({r.id: str(r.seq) for r in SeqIO.parse(f, "fasta")} for f in (raw_path, used_path))
+    names = residue_names(raw, used)
+    return len(sites), {names[k - 1] for k in sites}
 
 
 def jaccard(a: set[str], b: set[str]) -> float:
@@ -230,7 +198,6 @@ def main() -> None:
         absrel_tsv = outdir / "hyphy" / method / trim_state / "significant_foregrounds.tsv"
         absrel_meta = outdir / "hyphy" / method / trim_state / "foreground_threshold.json"
         absrel_json = outdir / "hyphy" / method / trim_state / "absrel.json"
-        meme_json = outdir / "hyphy" / method / trim_state / "meme.json"
         branchsite_tsv = outdir / "branchsite" / method / trim_state / "branchsite_results.tsv"
         asr_done = outdir / "asr" / method / trim_state / "asr_done.json"
         hyphy_done = outdir / "hyphy" / method / trim_state / "hyphy_done.json"
@@ -255,15 +222,8 @@ def main() -> None:
         )
         branchsite_hits_by_pathway[pathway] = set(branchsite_sig)
 
-        meme_hit_count = 0
-        meme_sites: set[str] = set()
-        if meme_json.exists() and meme_json.stat().st_size > 0:
-            try:
-                meme_payload = json.loads(meme_json.read_text(encoding="utf-8"))
-                meme_hit_count, meme_sites = extract_meme_hits(meme_payload, float(a.meme_p))
-            except Exception:
-                meme_hit_count, meme_sites = 0, set()
-        meme_hits_by_pathway[pathway] = set(meme_sites)
+        meme_hit_count, meme_ids = extract_meme_hits(outdir, method, trim_state, float(a.meme_p))
+        meme_hits_by_pathway[pathway] = meme_ids
 
         absrel_cutoff = "NA"
         if absrel_meta.exists() and absrel_meta.stat().st_size > 0:
@@ -533,7 +493,7 @@ def main() -> None:
     narrative.append(f"- method-sensitive signals: {len(method_sensitive)}")
     narrative.append(f"- trim-sensitive signals: {len(trim_sensitive)}")
     narrative.append(
-        "- conclusions are most stable when a signal is repeatedly recovered across both trim states and multiple alignment engines."
+        "- recovery by several alignment engines is not evidence of a low error rate, because aligners share mistakes; use the calibrated calls in twins/branches.tsv."
     )
 
     Path(a.narrative_out).write_text("\n".join(narrative) + "\n", encoding="utf-8")

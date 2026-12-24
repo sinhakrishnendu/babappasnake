@@ -1,0 +1,141 @@
+rule,set,genes,genes_with_false_call,false_lo,false_hi,selected_branch_found,found_lo,found_hi,found_at_matched_5pct_error_all_sets
+MAFFT,null_high,80,67,0.7416,0.9025,,,,
+MUSCLE,null_high,80,70,0.7850,0.9307,,,,
+PRANK,null_high,80,59,0.6318,0.8214,,,,
+Clustal Omega,null_high,80,78,0.9134,0.9931,,,,
+Kalign,null_high,80,68,0.7559,0.9121,,,,
+PRANK codon,null_high,80,38,0.3692,0.5830,,,,
+majority of aligners,null_high,80,62,0.6721,0.8527,,,,
+all aligners agree,null_high,80,35,0.3341,0.5466,,,,
+weights only,null_high,80,13,0.0975,0.2584,,,,
+true alignment,null_high,80,1,0.0022,0.0675,,,,
+twins only,null_high,80,6,0.0348,0.1541,,,,
+"BABAPPASnake, corrected test",null_high,80,7,0.0430,0.1698,,,,
+MAFFT (chi-squared),null_high,80,63,0.6858,0.8629,,,,
+PRANK codon (chi-squared),null_high,80,29,0.2657,0.4719,,,,
+all aligners agree (chi-squared),null_high,80,28,0.2545,0.4592,,,,
+weights only (chi-squared),null_high,80,9,0.0603,0.2002,,,,
+true alignment (chi-squared),null_high,80,1,0.0022,0.0675,,,,
+"BABAPPASnake, corrected test (chi-squared)",null_high,80,6,0.0348,0.1541,,,,
+"BABAPPASnake, rank test",null_high,80,4,0.0196,0.1216,,,,
+rank test without weights,null_high,80,9,0.0603,0.2002,,,,
+MAFFT,null_low,80,15,0.1171,0.2866,,,,
+MUSCLE,null_low,80,13,0.0975,0.2584,,,,
+PRANK,null_low,80,10,0.0693,0.2150,,,,
+Clustal Omega,null_low,80,49,0.5029,0.7118,,,,
+Kalign,null_low,80,16,0.1270,0.3005,,,,
+PRANK codon,null_low,80,6,0.0348,0.1541,,,,
+majority of aligners,null_low,80,12,0.0879,0.2441,,,,
+all aligners agree,null_low,80,4,0.0196,0.1216,,,,
+weights only,null_low,80,3,0.0128,0.1045,,,,
+true alignment,null_low,80,2,0.0069,0.0866,,,,
+twins only,null_low,80,4,0.0196,0.1216,,,,
+"BABAPPASnake, corrected test",null_low,80,3,0.0128,0.1045,,,,
+MAFFT (chi-squared),null_low,80,9,0.0603,0.2002,,,,
+PRANK codon (chi-squared),null_low,80,4,0.0196,0.1216,,,,
+all aligners agree (chi-squared),null_low,80,1,0.0022,0.0675,,,,
+weights only (chi-squared),null_low,80,1,0.0022,0.0675,,,,
+true alignment (chi-squared),null_low,80,1,0.0022,0.0675,,,,
+"BABAPPASnake, corrected test (chi-squared)",null_low,80,1,0.0022,0.0675,,,,
+"BABAPPASnake, rank test",null_low,80,3,0.0128,0.1045,,,,
+rank test without weights,null_low,80,3,0.0128,0.1045,,,,
+MAFFT,null_mid,80,47,0.4780,0.6889,,,,
+MUSCLE,null_mid,80,54,0.5664,0.7676,,,,
+PRANK,null_mid,80,28,0.2545,0.4592,,,,
+Clustal Omega,null_mid,80,78,0.9134,0.9931,,,,
+Kalign,null_mid,80,45,0.4534,0.6659,,,,
+PRANK codon,null_mid,80,20,0.1681,0.3548,,,,
+majority of aligners,null_mid,80,45,0.4534,0.6659,,,,
+all aligners agree,null_mid,80,12,0.0879,0.2441,,,,
+weights only,null_mid,80,5,0.0270,0.1381,,,,
+true alignment,null_mid,80,0,0.0000,0.0458,,,,
+twins only,null_mid,80,6,0.0348,0.1541,,,,
+"BABAPPASnake, corrected test",null_mid,80,4,0.0196,0.1216,,,,
+MAFFT (chi-squared),null_mid,80,41,0.4049,0.6189,,,,
+PRANK codon (chi-squared),null_mid,80,12,0.0879,0.2441,,,,
+all aligners agree (chi-squared),null_mid,80,6,0.0348,0.1541,,,,
+weights only (chi-squared),null_mid,80,2,0.0069,0.0866,,,,
+true alignment (chi-squared),null_mid,80,0,0.0000,0.0458,,,,
+"BABAPPASnake, corrected test (chi-squared)",null_mid,80,2,0.0069,0.0866,,,,
+"BABAPPASnake, rank test",null_mid,80,3,0.0128,0.1045,,,,
+rank test without weights,null_mid,80,4,0.0196,0.1216,,,,
+MAFFT,relaxed_mid,60,34,0.4410,0.6843,,,,
+MUSCLE,relaxed_mid,60,43,0.5923,0.8149,,,,
+PRANK,relaxed_mid,60,21,0.2417,0.4764,,,,
+Clustal Omega,relaxed_mid,60,58,0.8864,0.9908,,,,
+Kalign,relaxed_mid,60,33,0.4249,0.6691,,,,
+PRANK codon,relaxed_mid,60,15,0.1578,0.3723,,,,
+majority of aligners,relaxed_mid,60,35,0.4573,0.6994,,,,
+all aligners agree,relaxed_mid,60,9,0.0810,0.2611,,,,
+weights only,relaxed_mid,60,4,0.0262,0.1593,,,,
+true alignment,relaxed_mid,60,2,0.0092,0.1136,,,,
+twins only,relaxed_mid,60,4,0.0262,0.1593,,,,
+"BABAPPASnake, corrected test",relaxed_mid,60,3,0.0171,0.1370,,,,
+MAFFT (chi-squared),relaxed_mid,60,31,0.3931,0.6382,,,,
+PRANK codon (chi-squared),relaxed_mid,60,10,0.0931,0.2803,,,,
+all aligners agree (chi-squared),relaxed_mid,60,7,0.0577,0.2218,,,,
+weights only (chi-squared),relaxed_mid,60,3,0.0171,0.1370,,,,
+true alignment (chi-squared),relaxed_mid,60,1,0.0029,0.0886,,,,
+"BABAPPASnake, corrected test (chi-squared)",relaxed_mid,60,2,0.0092,0.1136,,,,
+"BABAPPASnake, rank test",relaxed_mid,60,3,0.0171,0.1370,,,,
+rank test without weights,relaxed_mid,60,3,0.0171,0.1370,,,,
+MAFFT,sel_high,50,41,0.6920,0.9023,45,0.7864,0.9565,23
+MUSCLE,sel_high,50,42,0.7149,0.9166,44,0.7620,0.9438,11
+PRANK,sel_high,50,26,0.3851,0.6520,41,0.6920,0.9023,48
+Clustal Omega,sel_high,50,49,0.8950,0.9965,46,0.8116,0.9685,4
+Kalign,sel_high,50,41,0.6920,0.9023,43,0.7381,0.9305,22
+PRANK codon,sel_high,50,21,0.2938,0.5577,44,0.7620,0.9438,80
+majority of aligners,sel_high,50,40,0.6696,0.8876,43,0.7381,0.9305,22
+all aligners agree,sel_high,50,18,0.2414,0.4986,39,0.6476,0.8725,59
+weights only,sel_high,50,8,0.0834,0.2851,36,0.5833,0.8253,96
+true alignment,sel_high,50,4,0.0315,0.1884,40,0.6696,0.8876,127
+twins only,sel_high,50,4,0.0315,0.1884,21,0.2938,0.5577,75
+"BABAPPASnake, corrected test",sel_high,50,7,0.0695,0.2619,33,0.5215,0.7756,101
+MAFFT (chi-squared),sel_high,50,35,0.5625,0.8090,39,0.6476,0.8725,23
+PRANK codon (chi-squared),sel_high,50,17,0.2244,0.4785,39,0.6476,0.8725,80
+all aligners agree (chi-squared),sel_high,50,13,0.1587,0.3955,33,0.5215,0.7756,59
+weights only (chi-squared),sel_high,50,8,0.0834,0.2851,33,0.5215,0.7756,96
+true alignment (chi-squared),sel_high,50,3,0.0206,0.1622,37,0.6045,0.8413,127
+"BABAPPASnake, corrected test (chi-squared)",sel_high,50,7,0.0695,0.2619,27,0.4040,0.6703,101
+"BABAPPASnake, rank test",sel_high,50,6,0.0562,0.2380,22,0.3116,0.5769,81
+rank test without weights,sel_high,50,5,0.0435,0.2136,16,0.2076,0.4581,51
+MAFFT,sel_low,50,9,0.0977,0.3080,43,0.7381,0.9305,23
+MUSCLE,sel_low,50,8,0.0834,0.2851,41,0.6920,0.9023,11
+PRANK,sel_low,50,10,0.1124,0.3304,40,0.6696,0.8876,48
+Clustal Omega,sel_low,50,31,0.4815,0.7414,41,0.6920,0.9023,4
+Kalign,sel_low,50,8,0.0834,0.2851,43,0.7381,0.9305,22
+PRANK codon,sel_low,50,7,0.0695,0.2619,42,0.7149,0.9166,80
+majority of aligners,sel_low,50,8,0.0834,0.2851,41,0.6920,0.9023,22
+all aligners agree,sel_low,50,5,0.0435,0.2136,38,0.6259,0.8570,59
+weights only,sel_low,50,5,0.0435,0.2136,39,0.6476,0.8725,96
+true alignment,sel_low,50,2,0.0110,0.1346,40,0.6696,0.8876,127
+twins only,sel_low,50,5,0.0435,0.2136,37,0.6045,0.8413,75
+"BABAPPASnake, corrected test",sel_low,50,5,0.0435,0.2136,39,0.6476,0.8725,101
+MAFFT (chi-squared),sel_low,50,4,0.0315,0.1884,37,0.6045,0.8413,23
+PRANK codon (chi-squared),sel_low,50,4,0.0315,0.1884,36,0.5833,0.8253,80
+all aligners agree (chi-squared),sel_low,50,2,0.0110,0.1346,33,0.5215,0.7756,59
+weights only (chi-squared),sel_low,50,2,0.0110,0.1346,34,0.5419,0.7924,96
+true alignment (chi-squared),sel_low,50,0,0.0000,0.0713,36,0.5833,0.8253,127
+"BABAPPASnake, corrected test (chi-squared)",sel_low,50,2,0.0110,0.1346,33,0.5215,0.7756,101
+"BABAPPASnake, rank test",sel_low,50,4,0.0315,0.1884,36,0.5833,0.8253,81
+rank test without weights,sel_low,50,2,0.0110,0.1346,34,0.5419,0.7924,51
+MAFFT,sel_mid,50,30,0.4618,0.7239,38,0.6259,0.8570,23
+MUSCLE,sel_mid,50,34,0.5419,0.7924,42,0.7149,0.9166,11
+PRANK,sel_mid,50,20,0.2761,0.5382,42,0.7149,0.9166,48
+Clustal Omega,sel_mid,50,47,0.8378,0.9794,42,0.7149,0.9166,4
+Kalign,sel_mid,50,29,0.4423,0.7062,40,0.6696,0.8876,22
+PRANK codon,sel_mid,50,11,0.1275,0.3524,40,0.6696,0.8876,80
+majority of aligners,sel_mid,50,32,0.5014,0.7586,40,0.6696,0.8876,22
+all aligners agree,sel_mid,50,6,0.0562,0.2380,36,0.5833,0.8253,59
+weights only,sel_mid,50,5,0.0435,0.2136,32,0.5014,0.7586,96
+true alignment,sel_mid,50,4,0.0315,0.1884,38,0.6259,0.8570,127
+twins only,sel_mid,50,2,0.0110,0.1346,25,0.3664,0.6336,75
+"BABAPPASnake, corrected test",sel_mid,50,2,0.0110,0.1346,29,0.4423,0.7062,101
+MAFFT (chi-squared),sel_mid,50,25,0.3664,0.6336,38,0.6259,0.8570,23
+PRANK codon (chi-squared),sel_mid,50,6,0.0562,0.2380,36,0.5833,0.8253,80
+all aligners agree (chi-squared),sel_mid,50,5,0.0435,0.2136,30,0.4618,0.7239,59
+weights only (chi-squared),sel_mid,50,3,0.0206,0.1622,28,0.4231,0.6884,96
+true alignment (chi-squared),sel_mid,50,2,0.0110,0.1346,36,0.5833,0.8253,127
+"BABAPPASnake, corrected test (chi-squared)",sel_mid,50,1,0.0035,0.1050,24,0.3480,0.6149,101
+"BABAPPASnake, rank test",sel_mid,50,1,0.0035,0.1050,23,0.3297,0.5960,81
+rank test without weights,sel_mid,50,1,0.0035,0.1050,22,0.3116,0.5769,51

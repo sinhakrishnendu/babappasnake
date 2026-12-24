@@ -1,15 +1,21 @@
 {
   "title": "babappasnake",
   "upload_type": "software",
-  "description": "Packaged Snakemake workflow for exploratory orthology-based molecular evolution analysis.",
+  "description": "BABAPPASnake finds lineages under episodic positive selection in an orthogroup and corrects the test for alignment error. It weighs codons by the agreement of several aligners and checks every gene against neutral twins: synthetic copies without positive selection that are aligned and tested as the gene is.",
   "creators": [
     {
-      "name": "Sinha, Krishnendu"
+      "name": "Sinha, Krishnendu",
+      "affiliation": "Department of Zoology, Siksha-Bhavana, Visva-Bharati, Santiniketan 731235, India",
+      "orcid": "0000-0001-9590-3875"
     }
   ],
   "license": "MIT",
-  "version": "1.4.2",
+  "version": "2.0.0",
   "keywords": [
+    "positive selection",
+    "branch-site test",
+    "alignment uncertainty",
+    "synthetic null data",
     "snakemake",
     "molecular evolution",
     "orthology",
@@ -17,8 +23,7 @@
     "hyphy",
     "paml",
     "iq-tree",
-    "clipkit",
-    "babappalign"
+    "clipkit"
   ],
   "access_right": "open"
 }

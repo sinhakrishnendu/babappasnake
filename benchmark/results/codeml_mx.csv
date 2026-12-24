@@ -1,0 +1,5 @@
+branch,scan_lrt,codeml_lrt
+Duck,25.0167,29.9587
+"clade(Mouse,Rat)",8.6496,8.4089
+"clade(Cow,Sheep)",15.1484,15.6980
+Chicken,13.0131,16.4878

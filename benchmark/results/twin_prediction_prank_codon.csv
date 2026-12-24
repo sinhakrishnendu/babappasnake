@@ -1,0 +1,11 @@
+genes_ordered_by,class,genes,from,to,genes_with_false_call_prank_codon,genes_with_false_call_rank_test
+mean rate predicted by the twins,1,64,0.0056,0.0467,3,3
+mean rate predicted by the twins,2,64,0.0471,0.0822,2,0
+mean rate predicted by the twins,3,64,0.0836,0.1482,9,3
+mean rate predicted by the twins,4,64,0.1505,0.3032,17,4
+mean rate predicted by the twins,5,64,0.3041,0.7371,37,7
+disagreement of the aligners,1,64,0.0000,0.1341,1,3
+disagreement of the aligners,2,64,0.1391,1.4302,4,0
+disagreement of the aligners,3,64,1.4308,3.8876,8,1
+disagreement of the aligners,4,64,3.8903,7.9125,22,6
+disagreement of the aligners,5,64,8.0112,28.9139,33,7

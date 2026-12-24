@@ -1,0 +1,18 @@
+rule,genes,branches,branches_called,genes_with_a_call
+MAFFT,42,378,98,29
+MUSCLE,42,378,99,29
+PRANK,42,378,55,24
+Clustal Omega,42,378,104,30
+Kalign,42,378,85,28
+PRANK codon,42,378,39,18
+majority of aligners,42,378,92,28
+all aligners agree,42,378,37,16
+weights only,42,378,9,6
+twins only,42,378,15,7
+"BABAPPASnake, corrected test",42,378,9,6
+MAFFT (chi-squared),42,378,83,29
+PRANK codon (chi-squared),42,378,23,15
+all aligners agree (chi-squared),42,378,28,12
+"BABAPPASnake, corrected test (chi-squared)",42,378,6,4
+"BABAPPASnake, rank test",42,378,8,5
+"BABAPPASnake, pooled twins, false discovery rate 10%",42,378,1,1

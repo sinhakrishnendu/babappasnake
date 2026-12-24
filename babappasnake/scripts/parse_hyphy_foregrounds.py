@@ -29,7 +29,7 @@ def main() -> None:
     p.add_argument("--dynamic", action="store_true", help="Use dynamic thresholding: start at --dynamic-start and increase by --dynamic-step until at least one hit is found (or max reached).")
     p.add_argument("--dynamic-start", type=float, default=0.05)
     p.add_argument("--dynamic-step", type=float, default=0.01)
-    p.add_argument("--dynamic-max", type=float, default=0.2)
+    p.add_argument("--dynamic-max", type=float, default=0.05)
     p.add_argument("--out-tsv", required=True)
     p.add_argument("--out-list", required=True)
     p.add_argument("--out-meta", required=False)

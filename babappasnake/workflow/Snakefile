@@ -27,11 +27,11 @@ OUTGROUP_QUERY = str(config.get("outgroup_query", "")).strip()
 ABSREL_P = float(config.get("absrel_p", 0.05))
 ABSREL_DYNAMIC_START = float(config.get("absrel_dynamic_start", 0.05))
 ABSREL_DYNAMIC_STEP = float(config.get("absrel_dynamic_step", 0.01))
-ABSREL_DYNAMIC_MAX = float(config.get("absrel_dynamic_max", 0.2))
+ABSREL_DYNAMIC_MAX = float(config.get("absrel_dynamic_max", 0.05))
 MEME_P = float(config.get("meme_p", 0.05))
 USE_CLIPKIT = bool(config.get("use_clipkit", True))
-CLIPKIT_MODE_PROTEIN = str(config.get("clipkit_mode_protein", "kpic-smart-gap")).strip() or "kpic-smart-gap"
-CLIPKIT_MODE_CODON = str(config.get("clipkit_mode_codon", "kpic-smart-gap")).strip() or "kpic-smart-gap"
+CLIPKIT_MODE_PROTEIN = str(config.get("clipkit_mode_protein", "smart-gap")).strip() or "smart-gap"
+CLIPKIT_MODE_CODON = str(config.get("clipkit_mode_codon", "smart-gap")).strip() or "smart-gap"
 IQTREE_MODEL = str(config.get("iqtree_model", "MFP")).strip() or "MFP"
 IQTREE_BOOTSTRAP = int(config.get("iqtree_bootstrap", 1000))
 IQTREE_BNNI = bool(config.get("iqtree_bnni", False))
@@ -49,6 +49,10 @@ ABSREL_BRANCHES = str(config.get("absrel_branches", "Leaves")).strip() or "Leave
 MEME_BRANCHES = str(config.get("meme_branches", "Leaves")).strip() or "Leaves"
 CODEML_CODONFREQ = int(config.get("codeml_codonfreq", 7))
 RUN_ASR = _config_bool(config.get("run_asr", True), True)
+TWINS = int(config.get("twins", 40))
+TWIN_PATHWAYS = str(config.get("twin_pathways", "auto")).strip() or "auto"
+TWIN_BRANCHES = str(config.get("twin_branches", "tips")).strip() or "tips"
+TWIN_SEED = int(config.get("twin_seed", 1))
 RECOMBINATION_MODE = str(config.get("recombination", "none")).strip().lower()
 if RECOMBINATION_MODE == "auto":
     RECOMBINATION_MODE = "gard"
@@ -91,7 +95,6 @@ if ORTHOLOGY_MODE not in {"strict", "representative", "paralog"}:
 
 SUPPORTED_ALIGNMENT_METHODS = ("babappalign", "mafft", "prank")
 SUPPORTED_TRIM_STATES = ("raw", "clipkit")
-FORCED_TRIM_STATES = ["raw", "clipkit"]
 
 
 def _normalize_alignment_methods(raw):
@@ -173,8 +176,6 @@ TRIM_STATES = _normalize_trim_states(
     config.get("trim_strategy", ""),
     config.get("use_clipkit", True),
 )
-if set(TRIM_STATES) != set(FORCED_TRIM_STATES):
-    TRIM_STATES = list(FORCED_TRIM_STATES)
 
 METHOD_COUNT = max(1, len(ALIGNMENT_METHODS))
 PATHWAY_COUNT = max(1, len(ALIGNMENT_METHODS) * len(TRIM_STATES))
@@ -255,6 +256,7 @@ if HAVE_CDS:
             OUTDIR / "summary" / "robustness_publication_table.tex",
             OUTDIR / "summary" / "run_provenance.json",
             OUTDIR / "summary" / "episodic_selection_summary.txt",
+            OUTDIR / "twins" / "branches.tsv" if TWINS > 0 else [],
             (
                 expand(
                     OUTDIR / "recombination" / "{method}" / "{trim_state}" / "gard" / "gard_summary.json",
@@ -1093,6 +1095,36 @@ if HAVE_CDS:
             rules.branchsite_batch_all_pathways.input
 
 
+    # Calibrated inference.  Every tip is tested in every aligner and judged
+    # against neutral twins that pass through the same aligners; no branch is
+    # nominated from the data beforehand.
+    rule twin_calibration:
+        input:
+            cds=rules.map_cds.output.mapped,
+            tree=OUTDIR / "tree" / PRIMARY_METHOD / ("raw" if "raw" in TRIM_STATES else PRIMARY_TRIM) / "orthogroup.treefile",
+        output:
+            branches=OUTDIR / "twins" / "branches.tsv",
+            sites=OUTDIR / "twins" / "sites.tsv",
+            pathways=OUTDIR / "twins" / "pathways.tsv",
+            provenance=OUTDIR / "twins" / "provenance.json",
+        threads: THREADS
+        log:
+            OUTDIR / "logs" / "twin_calibration.log"
+        shell:
+            r'''
+            mkdir -p {OUTDIR}/logs
+            python -m babappasnake.twins.cli \
+              --cds {input.cds:q} \
+              --tree {input.tree:q} \
+              --out {OUTDIR}/twins \
+              --pathways {TWIN_PATHWAYS:q} \
+              --branches {TWIN_BRANCHES:q} \
+              --twins {TWINS} \
+              --seed {TWIN_SEED} \
+              --jobs {threads} > {log} 2>&1
+            '''
+
+
     rule final_summary_pathway:
         input:
             orthogroup_summary=rules.define_orthogroup.output.summary,
@@ -1307,6 +1339,10 @@ if HAVE_CDS:
                     "gard_mode": GARD_MODE,
                     "gard_rate_classes": GARD_RATE_CLASSES,
                     "run_asr": RUN_ASR,
+                    "twins": TWINS,
+                    "twin_pathways": TWIN_PATHWAYS,
+                    "twin_branches": TWIN_BRANCHES,
+                    "twin_seed": TWIN_SEED,
                     "clipkit_mode_protein": CLIPKIT_MODE_PROTEIN,
                     "clipkit_mode_codon": CLIPKIT_MODE_CODON,
                     "threads_total": THREADS,

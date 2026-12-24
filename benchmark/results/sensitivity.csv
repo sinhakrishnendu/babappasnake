@@ -1,0 +1,11 @@
+weights,value,null_genes,null_genes_with_false_call,selected_genes,selected_branch_found,false_call_elsewhere,found_at_matched_5pct_error
+exponent,0,200,19,120,53,7,38
+exponent,1,200,16,120,55,4,44
+exponent,2,200,16,120,55,4,47
+exponent,4,200,15,120,53,4,47
+exponent,8,200,14,120,50,4,44
+exponent,16,200,14,120,48,4,43
+codons below this support removed,0.5,200,15,120,55,4,47
+codons below this support removed,0.7,200,15,120,55,5,47
+codons below this support removed,0.9,200,14,120,48,4,44
+codons below this support removed,0.99,200,14,120,47,4,42

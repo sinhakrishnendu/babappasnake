@@ -1,0 +1,8 @@
+rule,genes_per_set,null_genes_with_false_call,selected_branch_found,selected_genes_with_call_elsewhere
+"aBSREL, MAFFT",80,12,22,10
+"aBSREL, PRANK codon",80,2,17,3
+MAFFT,80,19,35,19
+PRANK codon,80,7,32,11
+"BABAPPASnake, corrected test",80,5,32,3
+"BABAPPASnake, rank test",80,3,31,3
+true alignment,80,2,33,4

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 from argparse import Namespace
 
 import pytest
@@ -10,7 +12,7 @@ from babappasnake.scripts.write_waiting_note import build_waiting_note
 
 
 def test_legacy_use_clipkit_mapping():
-    assert cli.derive_trim_strategy(None, "yes") == "clipkit"
+    assert cli.derive_trim_strategy(None, "yes") == "both"
     assert cli.derive_trim_strategy(None, "no") == "raw"
 
 
@@ -119,14 +121,26 @@ def test_write_config_keeps_trim_strategy_and_legacy_use_clipkit_flag(tmp_path):
     assert cfg["user_tree"] == ""
 
 
-def test_force_robustness_trim_strategy_always_returns_both():
-    strategy, states = cli.force_robustness_trim_strategy("raw")
-    assert strategy == "both"
-    assert states == ["raw", "clipkit"]
+def test_requested_trimming_is_honoured():
+    # Up to 1.4.2 every request was silently replaced by raw + clipkit.
+    snakefile = (Path(cli.__file__).parent / "workflow" / "Snakefile").read_text()
+    assert "FORCED_TRIM_STATES" not in snakefile
+    assert cli.trim_states_from_strategy("raw") == ["raw"]
 
-    strategy, states = cli.force_robustness_trim_strategy("clipkit")
-    assert strategy == "both"
-    assert states == ["raw", "clipkit"]
+
+def test_defaults_do_not_discard_lineage_specific_sites_or_relax_thresholds(monkeypatch):
+    monkeypatch.setattr("sys.argv", ["babappasnake"])
+    args = cli.parse_args()
+    assert "kpi" not in args.clipkit_mode_codon and "kpi" not in args.clipkit_mode_protein
+    assert args.absrel_dynamic_max == args.absrel_dynamic_start
+    assert args.twins == 40
+
+
+def test_step_plan_contains_twin_calibration():
+    steps = cli.build_step_plan(True, ["mafft", "prank"], ["raw"], "none", twins=99)
+    rules = [s.rule for s in steps]
+    assert "twin_calibration" in rules
+    assert rules.index("tree_all_pathways" if "tree_all_pathways" in rules else "iqtree_ml_all_pathways") < rules.index("twin_calibration")
 
 
 def test_build_step_plan_includes_gard_step_when_requested():

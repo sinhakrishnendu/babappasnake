@@ -1,0 +1,29 @@
+p_values,null_genes,selected_genes,draws,true_calls,false_calls,false_proportion
+pooled twins,200,120,1,32,4,0.111
+MAFFT,200,120,1,54,144,0.727
+PRANK codon,200,120,1,46,30,0.395
+all aligners agree,200,120,1,44,21,0.323
+"BABAPPASnake, corrected test",200,120,1,37,8,0.178
+weights only (chi-squared),200,120,1,29,4,0.121
+true alignment,200,120,1,38,5,0.116
+pooled twins,200,10,200,0.88,0.09,0.014
+MAFFT,200,10,200,4.36,85.59,0.952
+PRANK codon,200,10,200,3.05,12.44,0.809
+all aligners agree,200,10,200,3.04,9.79,0.776
+"BABAPPASnake, corrected test",200,10,200,2.19,3.26,0.641
+weights only (chi-squared),200,10,200,1.91,2.77,0.652
+true alignment,200,10,200,2.30,0.23,0.043
+pooled twins,200,20,200,2.50,0.61,0.085
+MAFFT,200,20,200,8.51,90.30,0.914
+PRANK codon,200,20,200,6.09,13.46,0.694
+all aligners agree,200,20,200,6.24,10.64,0.641
+"BABAPPASnake, corrected test",200,20,200,4.49,3.69,0.479
+weights only (chi-squared),200,20,200,3.92,2.98,0.468
+true alignment,200,20,200,5.03,0.78,0.119
+"pooled twins: share of null branches with p <= 0.05, 0.01, 0.001, divided by that level",200,0,,0.85,1.00,1.63
+"MAFFT: share of null branches with p <= 0.05, 0.01, 0.001, divided by that level",200,0,,1.41,3.44,17.61
+"PRANK codon: share of null branches with p <= 0.05, 0.01, 0.001, divided by that level",200,0,,0.81,1.22,4.33
+"all aligners agree: share of null branches with p <= 0.05, 0.01, 0.001, divided by that level",200,0,,0.71,1.14,4.33
+"BABAPPASnake, corrected test: share of null branches with p <= 0.05, 0.01, 0.001, divided by that level",200,0,,0.59,0.76,2.17
+"weights only (chi-squared): share of null branches with p <= 0.05, 0.01, 0.001, divided by that level",200,0,,0.33,0.60,1.35
+"true alignment: share of null branches with p <= 0.05, 0.01, 0.001, divided by that level",200,0,,0.55,0.57,1.63

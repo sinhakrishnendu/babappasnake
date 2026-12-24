@@ -129,6 +129,16 @@ def run_one_foreground(fg: str, aln: str, tree_dir: Path, codeml_exe: str, codon
         fg,
         "null",
     )
+    # codeml often stops at a local optimum of the alternative model: below the null, or exactly
+    # at it, which looks like LRT = 0.  Every start is therefore used and the best fit is kept.
+    for start in ("0.4", "4", "15"):
+        (alt_dir / "codeml.ctl").write_text(alt_ctl.replace("omega = 1.5", f"omega = {start}"), encoding="utf-8")
+        alt_lnl = max(
+            alt_lnl,
+            run_codeml_and_get_lnl(codeml_exe, alt_dir / "codeml.ctl", alt_dir, alt_dir / "mlc_alt.txt", fg, "alt"),
+        )
+    if alt_lnl < null_lnl - 1e-4:
+        print(f"[WARN] {fg}: alternative model did not converge (lnL {alt_lnl} < null {null_lnl})", file=sys.stderr)
     lrt = max(0.0, 2 * (alt_lnl - null_lnl))
     pval = chi2.sf(lrt, 1)
     return fg, alt_lnl, null_lnl, lrt, pval

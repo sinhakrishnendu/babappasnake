@@ -1,9 +1,80 @@
 # BABAPPASnake
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19048331.svg)](https://doi.org/10.5281/zenodo.19048331)
 
-`babappasnake` is a command-line workflow for episodic positive selection analysis on one orthogroup at a time. It is built for practical comparative genomics: reproducible run directories, guided stepwise execution, resumable restarts after interruption, and robustness summaries across multiple alignment and trimming pathways.
+`babappasnake` tests branches of a gene tree for episodic positive selection without trusting any single alignment.
 
-This README is the user manual for the current command-line interface (CLI) and workflow behavior.
+Alignment errors look like positive selection to a branch-site test. BABAPPASnake handles them in three steps:
+
+1. **Weight.** The gene is aligned with five aligners. In every test a codon counts in proportion to how well the other
+   aligners agree with its alignment.
+2. **Demand consensus.** The test statistic of a branch is the smallest of the five weighted likelihood-ratio statistics.
+3. **Compare with neutral twins.** Synthetic copies of the gene, with the same tree, codon usage, constraint and indels but no
+   positive selection, are aligned and tested in the same way. A branch is called when it stands out from them.
+
+On 320 simulated genes without positive selection that were not used to develop the method, the usual test made a false call in
+42% on MAFFT alignments and in 21% on PRANK codon alignments. BABAPPASnake did so in 5.3%.
+
+## Quick start: calibrated branch calls
+
+```bash
+conda env create -f environment.yml && conda activate babappasnake
+babappasnake-twins --cds orthogroup_cds.fasta --tree species.nwk --out run --branches all --jobs 8
+```
+
+Input is one FASTA of **unaligned, in-frame CDS** in the standard genetic code. Leave out `--tree` to infer one with IQ-TREE.
+The aligners run on Linux and macOS (on Windows, use WSL).
+
+| File | Content |
+|---|---|
+| `branches.tsv` | One row per branch, see below |
+| `sites.tsv` | Candidate codons of the called branches, numbered by residue. Descriptive: the error rate applies to branches, not sites |
+| `pathways.tsv` | For each aligner, how often the ordinary test would be misled on this gene (`twin_branches_p_below_0.05`, measured on the twins). 0.05 is what a correct alignment gives at most |
+| `twins.npz`, `provenance.json` | All statistics, the inflation factor, versions, seeds and twin parameters |
+
+Main columns of `branches.tsv`:
+
+| Column | Meaning |
+|---|---|
+| `selected`, `p_rank` | **Rank test**, recommended: the branch against the largest statistic of each twin. Corrected for all tested branches of the gene |
+| `selected_corrected_test`, `p_corrected` | Corrected test: statistic divided by the inflation factor, Holm-corrected. Less strict; 8.4% false calls in the test above |
+| `p_without_twins` | The weighted statistic read against a conservative χ² distribution, Holm-corrected. For a single gene it does nearly as well as the rank test |
+| `aligners_supporting` | In how many aligners the branch would be significant |
+| `wLRT_*`, `LRT_*` | Statistics with and without codon weights in every aligner |
+
+- `--branches all` also tests internal branches; the default is terminal branches.
+- `--twins 40` is the default. The smallest p-value of the rank test is 1/(twins + 1), so `--alpha 0.01` needs at least 99 twins.
+  Results near the limit depend on the random twins: repeat a gene with `p_rank` between 0.02 and 0.10 with `--twins 200`.
+- `--pathways mafft:raw,prank:raw` picks the aligners. `--aligner-command "name=command {inp} {out}"` adds a protein aligner.
+- Genes with many indels lose power. If `pathways.tsv` shows high rates, a negative result says little. If the mean rate is below 8%,
+  one careful codon alignment (PRANK) was as safe as this method in our simulations.
+
+### Many genes
+
+Run `babappasnake-twins` on every gene, then combine all output folders, including those without a call:
+
+```bash
+babappasnake-twins-pool runs/* --out pooled.tsv --fdr 0.1
+```
+
+The twins of all genes together give the p-values, and the false discovery rate is controlled over all branches of all genes. All genes
+must be analysed with the same aligners. The test was evaluated on sets of 200 and 320 genes; do not use it for a few genes. It is
+cautious, above all when many genes have many indels. Do not apply a false discovery rate to `p_corrected` or `p_without_twins`: on
+simulated genes this let through too many false calls.
+
+### Before you trust a call
+
+- Look at the alignment. A wrong exon boundary or an intron that was read through looks like selection in every aligner.
+- Check for substitutions in adjacent nucleotides. They cause false calls that no alignment method can prevent.
+- Repeat the analysis with every plausible tree.
+
+Decide which branches to test before you look at the results. The method corrects for alignment error. It does not
+correct for a wrong tree, recombination, multinucleotide mutations, paralogs or annotation errors.
+
+The full workflow below runs the same tests as its `twin_calibration` stage (`--twins 0` switches it off). Its aBSREL,
+MEME and codeml results are exploratory and are **not** corrected for alignment error.
+
+> **Upgrading from 1.x:** MEME site counts from 1.4.2 and earlier are always 0 because of a parsing error, and the default
+> ClipKIT mode removed lineage-specific substitutions. Please rerun; see [CHANGELOG.md](https://github.com/sinhakrishnendu/babappasnake/blob/main/CHANGELOG.md).
 
 ## Contents
 
@@ -20,25 +91,27 @@ This README is the user manual for the current command-line interface (CLI) and 
 11. [CLI Reference](#cli-reference)
 12. [Troubleshooting](#troubleshooting)
 13. [Developer Notes](#developer-notes)
-14. [License](#license)
+14. [Citation](#citation)
+15. [License](#license)
 
 ## What The Pipeline Does
 
 A typical full run performs these stages:
 
 1. Define an orthogroup from a protein query and proteome panel, or stage an externally curated orthogroup FASTA.
-2. Map user-provided coding sequence (CDS) records to the selected orthogroup proteins with coding-quality filters.
+2. Map user-provided coding sequence (CDS) records to the selected orthogroup proteins (rules under [`--cds`](#--cds)).
 3. Build protein and codon alignments across one or more alignment methods.
 4. Run both `raw` and `clipkit` pathway variants for robustness.
 5. Infer pathway-specific trees with IQ-TREE, or stage a user-supplied Newick tree for all pathways.
 6. Optionally root trees with an outgroup text query.
 7. Optionally screen for recombination with HyPhy genetic algorithm for recombination detection (GARD).
 8. Run HyPhy adaptive branch-site random effects likelihood (aBSREL) and mixed effects model of evolution (MEME).
-9. Select branch-site foregrounds dynamically from aBSREL output.
+9. Nominate branch-site foregrounds from aBSREL output (exploratory).
 10. Run branch-site codeml.
 11. Optionally run pathway-level codeml ancestral sequence reconstruction (ASR).
 12. Optionally extract ancestor and descendant sequences plus branch substitutions.
-13. Write pathway summaries, robustness reports, and run provenance.
+13. Test branches with homology weights and neutral twins.
+14. Write pathway summaries, robustness reports, and run provenance.
 
 Design assumptions:
 
@@ -46,7 +119,7 @@ Design assumptions:
 - CDS can be unavailable at the start. The pipeline supports a protein-first checkpointed workflow.
 - Tree inference is optional. If no user tree is supplied, IQ-TREE builds pathway-specific trees. If a user tree is supplied, IQ-TREE tree inference is skipped and the supplied tree is reused downstream.
 - Outgroup is optional. If it is absent or unusable, downstream analysis continues with the unrooted tree.
-- Robustness mode is always enforced internally as `raw + clipkit`, even if you request a single trimming mode.
+- Trimming follows `--trim-strategy`; the default runs both `raw` and `clipkit` (mode `smart-gap`).
 
 ## Installation And Environment
 
@@ -54,7 +127,7 @@ Design assumptions:
 
 ```bash
 conda create -n babappasnake -c conda-forge -c bioconda \
-  python=3.11 blast orthofinder iqtree hyphy paml clipkit mafft prank pip
+  python=3.11 blast orthofinder iqtree hyphy paml clipkit mafft muscle prank clustalo kalign3 pip
 conda activate babappasnake
 pip install babappasnake
 ```
@@ -79,12 +152,12 @@ Needed only when using the default OrthoFinder-assisted orthogroup mode:
 
 Needed only for selected alignment methods:
 
-- `mafft` when `--alignment-methods` is `2` or `4`
-- `prank` when `--alignment-methods` is `3` or `4`
+- `mafft` when `--alignment-methods` is `2`, `4` or `5`
+- `prank` when `--alignment-methods` is `3`, `4` or `5`
 
 Python-side note:
 
-- `babappalign` is installed automatically as a dependency of `babappasnake`.
+- `babappalign` is optional: `pip install "babappasnake[babappalign]"`. It downloads a protein language model on first use.
 
 ### Verify installation
 
@@ -114,6 +187,14 @@ Protein FASTA containing exactly one query sequence.
 ### `--cds`
 
 Optional on the first run.
+
+How coding sequences are read:
+
+- Two readings are considered: the record as given, if it is open in frame 1 (whole codons, no stop codon except at the end), and its
+  longest ATG–stop reading frame. The one whose translation fits the protein better is used, so partial genes are kept whole and
+  untranslated sequence is removed. Records with neither are excluded with a warning.
+- Lowercase letters are treated as introns and removed. Write exons in capitals.
+- A protein is paired with the CDS whose translation is most similar to it, with at least 90% identical residues.
 
 Behavior:
 
@@ -209,8 +290,8 @@ Important defaults in guided mode:
 
 - Orthogroup method defaults to `orthofinder`.
 - Orthology mode defaults to `representative`.
-- Alignment methods default to `4` which means all three aligners.
-- Trimming is forced internally to robustness mode: `raw + clipkit`.
+- Alignment methods default to `5`, which means MAFFT and PRANK.
+- Trimming follows `--trim-strategy` (default: `raw` and `clipkit`, mode `smart-gap`).
 - Recombination defaults to `none`.
 - ASR defaults to `yes`.
 - CDS is requested only after orthogroup definition.
@@ -430,15 +511,15 @@ Analysis settings that define workflow structure are intentionally not changeabl
 - `2`: `mafft`
 - `3`: `prank`
 - `4`: `babappalign`, `mafft`, and `prank`
+- `5`: `mafft` and `prank`
 
 ### Trimming behavior
 
-The workflow accepts `--trim-strategy`, but runtime robustness mode is always enforced internally as:
+`--trim-strategy raw`, `clipkit` or `both` (default) is honoured as given. With `both`, each alignment method expands into two
+pathways.
 
-- `raw`
-- `clipkit`
-
-This means each selected alignment method expands into two pathways.
+Do not use ClipKIT's `kpi*` or `kpic*` modes before a branch-site test. They drop substitutions that occur in a single
+sequence, which are the evidence for selection on a terminal branch.
 
 Example for `--alignment-methods 4`:
 
@@ -449,7 +530,8 @@ Example for `--alignment-methods 4`:
 - `prank_raw`
 - `prank_clipkit`
 
-This is deliberate. Robustness outputs assume both untrimmed and trimmed pathway variants are available.
+The pathway labels `highly_robust`, `moderately_robust` and so on count agreement. They are not error rates, because all pathways
+analyse the same sequences. Error rates come from the `twin_calibration` stage.
 
 ## Recombination, Selection, And ASR
 
@@ -487,13 +569,15 @@ Current interpretation:
 ### HyPhy and branch-site foreground selection
 
 - aBSREL and MEME run per pathway.
-- Foregrounds are selected dynamically from aBSREL.
-- Default aBSREL dynamic threshold settings:
-  - start `0.05`
-  - increment `0.01`
-  - cap `0.2`
-- Selected foregrounds are passed to branch-site codeml.
-- Branch-site results are BH-corrected.
+- Branches with aBSREL p at or below 0.05 are passed to branch-site codeml and corrected within the pathway (BH).
+- The threshold is not relaxed unless `--absrel-dynamic-max` is set above `--absrel-dynamic-start`.
+- These results are exploratory. The same data nominate and then test the branches, and alignment error is not accounted for.
+
+### Calibrated branch calls
+
+The `twin_calibration` stage tests every tip in every installed aligner and writes `twins/branches.tsv`. Use these calls when
+you report selection. BABAPPAlign is left out by default because its language model would run once per twin; add it with
+`--twin-pathways mafft:raw,muscle:raw,prank:raw,babappalign:raw` if you have a GPU.
 
 ### Optional ASR block
 
@@ -613,15 +697,18 @@ babappasnake --resume --outdir RUN_DIR [resume overrides]
 - `--orthogroup-method {orthofinder}`
 - `--orthology-mode {strict,representative,paralog}`
 - `--coverage FLOAT`
-- `--alignment-methods {1,2,3,4}`
+- `--alignment-methods {1,2,3,4,5}`
 - `--trim-strategy {raw,clipkit,both}`
 - `--use-clipkit {yes,no}`
 - `--clipkit-mode-protein TEXT`
 - `--clipkit-mode-codon TEXT`
 
-Practical note:
+### Calibration options
 
-- `--trim-strategy` and `--use-clipkit` are accepted, but runtime robustness mode is still forced to `both`.
+- `--twins INT` (default 40; 0 switches calibration off)
+- `--twin-pathways TEXT`
+- `--twin-branches {tips,all}`
+- `--twin-seed INT`
 
 ### Tree and selection options
 
@@ -740,6 +827,12 @@ twine upload dist/*
 4. Check distributions.
 5. Publish to PyPI.
 6. Tag the release in Git.
+
+## Citation
+
+Sinha K. babappasnake (version 2.0.0). Zenodo. https://doi.org/10.5281/zenodo.19048331
+
+A manuscript that describes neutral twins and the benchmark has been prepared. Its reference will be added here when it is published.
 
 ## License
 

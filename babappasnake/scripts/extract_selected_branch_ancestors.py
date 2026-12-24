@@ -16,6 +16,8 @@ from Bio import Phylo, SeqIO
 from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 
+from babappasnake.meme import meme_sites
+
 
 NUC_CHARS = set("ACGTURYMKSWHBVDN?-")
 SIGNIF_KEYS = ("significant_BH_0.05", "significant_BH_0.1", "significant_BH")
@@ -187,39 +189,7 @@ def canonical_foreground_id(child_clade) -> str:
 
 
 def parse_meme_sites(meme_json: Path, threshold: float) -> set[int]:
-    if not meme_json.exists() or meme_json.stat().st_size == 0:
-        return set()
-    payload = json.loads(meme_json.read_text(encoding="utf-8"))
-    sites: set[int] = set()
-
-    def walk(node: object) -> None:
-        if isinstance(node, dict):
-            site = None
-            for k in ("site", "Site", "codon", "Codon", "position", "Position"):
-                if k in node:
-                    try:
-                        site = int(str(node[k]).strip())
-                    except Exception:
-                        site = None
-                    break
-            pval = None
-            for k in ("p-value", "P-value", "p", "pvalue"):
-                if k in node:
-                    try:
-                        pval = float(node[k])
-                    except Exception:
-                        pval = None
-                    break
-            if site is not None and pval is not None and pval <= threshold:
-                sites.add(site)
-            for value in node.values():
-                walk(value)
-        elif isinstance(node, list):
-            for value in node:
-                walk(value)
-
-    walk(payload)
-    return sites
+    return set(meme_sites(meme_json, threshold))
 
 
 def parse_beb_sites(mlc_alt: Path) -> set[int]:

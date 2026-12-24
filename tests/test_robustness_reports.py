@@ -59,7 +59,9 @@ def _seed_pathway(outdir: Path, method: str, trim_state: str) -> None:
     )
     _write(
         outdir / "hyphy" / method / trim_state / "meme.json",
-        json.dumps({"results": [{"site": "10", "p-value": 0.01}]}) + "\n",
+        # the layout HyPhy really writes: a header list and one numeric row per codon
+        json.dumps({"MLE": {"headers": [["alpha", ""], ["p-value", ""]],
+                            "content": {"0": [[1.0, 0.9], [1.0, 0.01], [1.0, 0.8], [1.0, 0.5], [0.0, 1.0]]}}}) + "\n",
     )
 
     _write(

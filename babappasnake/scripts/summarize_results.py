@@ -6,6 +6,8 @@ import csv
 import json
 from pathlib import Path
 
+from babappasnake.meme import meme_sites
+
 
 def read_tsv(path: str) -> list[dict]:
     p = Path(path)
@@ -36,12 +38,7 @@ def detect_branchsite_significance_key(rows: list[dict]) -> str | None:
 
 
 def count_meme_sites(meme_json_path: str, pcut: float) -> int:
-    p = Path(meme_json_path)
-    if not p.exists():
-        return 0
-    data = json.loads(p.read_text(encoding="utf-8"))
-    content = json.dumps(data)
-    return content.count('"p"')
+    return len(meme_sites(meme_json_path, pcut))
 
 
 def split_members(value: object) -> list[str]:
@@ -97,6 +94,8 @@ def main() -> None:
         header += f" [{a.trim_state}]"
     lines.append(header)
     lines.append("=" * 42)
+    lines.append("Exploratory: these p-values ignore alignment error and test branches that the same data nominated.")
+    lines.append("Calibrated branch calls are in twins/branches.tsv.")
     lines.append("")
     orthogroup_source = infer_orthogroup_source(orthogroup)
     lines.append(f"Orthogroup source: {orthogroup_source}")

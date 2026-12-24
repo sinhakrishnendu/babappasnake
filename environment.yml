@@ -1,0 +1,20 @@
+name: babappasnake
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  # aligners used for calibration
+  - mafft
+  - muscle>=5
+  - prank
+  - clustalo
+  - kalign3
+  # exploratory workflow
+  - iqtree
+  - hyphy
+  - paml
+  - clipkit
+  - blast
+  - orthofinder
+  - pip
+  - pip:
+      - babappasnake>=2.0.0

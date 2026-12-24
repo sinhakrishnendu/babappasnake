@@ -1,0 +1,23 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          python-version: "3.11"
+          channels: conda-forge,bioconda
+          channel-priority: strict
+          activate-environment: ci
+      - run: conda install -y mafft "muscle>=5" prank clustalo kalign3 clipkit snakemake-minimal biopython pandas scipy statsmodels pytest
+      - run: pip install --no-deps .
+      - run: pytest -q
+        env:
+          OMP_NUM_THREADS: "1"

@@ -1,0 +1,82 @@
+{
+  "software": "babappasnake",
+  "version": "2.0.0",
+  "finished": "2026-12-24T06:14:00.128844+00:00",
+  "command": "babappasnake-twins --cds data/mx_codons_334_734.fasta --tree data/mx_topology.nwk --branches all --twins 200 --jobs 4 --out mx/codons_334_734_published_tree",
+  "pathways": [
+    "mafft:raw",
+    "muscle:raw",
+    "prank:raw",
+    "clustalo:raw",
+    "kalign:raw"
+  ],
+  "default_pathways_not_installed": [],
+  "twins": 200,
+  "twins_failed": 0,
+  "seed": 1,
+  "alpha": 0.05,
+  "support_required": 5,
+  "support_power": 4.0,
+  "inflation_factor": 1.0,
+  "genetic_code": "standard (NCBI 1)",
+  "tree_source": "user",
+  "seconds": 261.2,
+  "tools": {
+    "python": "3.14.11",
+    "numpy": "2.5.5",
+    "mafft": "v7.526 (2024/Apr/26)",
+    "muscle": "muscle 5.3.linux64 []",
+    "prank": "prank v.250331. Minimal usage: 'prank sequence_file'",
+    "clustalo": "1.2.4",
+    "kalign": "kalign 3.6.0"
+  },
+  "aligner_commands": {
+    "mafft": "mafft --quiet --auto --thread 1 {inp}",
+    "muscle": "muscle -align {inp} -output {out} -threads 1",
+    "prank": "prank -d={inp} -o={out} -protein -F -once -seed=1 -quiet",
+    "clustalo": "clustalo -i {inp} -o {out} --threads=1 --force",
+    "kalign": "kalign -i {inp} -o {out} -n 1"
+  },
+  "twin_models": [
+    {
+      "aligner": "mafft",
+      "kappa": 2.4067,
+      "omega0": 0.14,
+      "tree_length": 5.2855,
+      "indel_rate": 0.00461,
+      "indel_mean_codons": 2.096
+    },
+    {
+      "aligner": "muscle",
+      "kappa": 2.4009,
+      "omega0": 0.1457,
+      "tree_length": 5.9305,
+      "indel_rate": 0.00406,
+      "indel_mean_codons": 1.463
+    },
+    {
+      "aligner": "prank",
+      "kappa": 2.3845,
+      "omega0": 0.1455,
+      "tree_length": 5.876,
+      "indel_rate": 0.00499,
+      "indel_mean_codons": 3.599
+    },
+    {
+      "aligner": "clustalo",
+      "kappa": 2.3568,
+      "omega0": 0.1436,
+      "tree_length": 5.9158,
+      "indel_rate": 0.00395,
+      "indel_mean_codons": 2.313
+    },
+    {
+      "aligner": "kalign",
+      "kappa": 2.3829,
+      "omega0": 0.1444,
+      "tree_length": 5.8943,
+      "indel_rate": 0.00499,
+      "indel_mean_codons": 2.13
+    }
+  ]
+}
